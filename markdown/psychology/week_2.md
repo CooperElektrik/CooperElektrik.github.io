@@ -18,11 +18,11 @@
   * Quickly perceive the environment $\rightarrow$ rapid reaction.
   * Simplify our understanding of the world $\rightarrow$ avoid cognitive overload.
 * **Common Types of Bias:**
-  * Confirmation bias
-  * Bias blind spot
-  * Base rate neglect
-  * Halo and horn effects
-  * *Note:* High intelligence provides little-to-no protection from bias.
+  * **Confirmation bias:** Seeking out, interpreting, and remembering information that confirms our pre-existing beliefs while ignoring or discounting contradictory evidence.
+  * **Bias blind spot:** Recognising cognitive biases in other people while believing we are largely immune to them ourselves.
+  * **Base rate neglect:** Judging the probability of an event based on stereotypes or vivid details while ignoring the underlying statistical prevalence (base rate).
+  * **Halo and horn effects:** Allowing a single positive trait (halo) or negative trait (horn) to colour our overall impression of a person or thing.
+  * *Note:* High intelligence provides little-to-no protection from bias (and can sometimes make people better at rationalising their own biases).
 * **False Consensus Effect:** Tendency to see one’s own behavioural choices and judgments as relatively common and appropriate, driven by selective exposure, social networks, cognitive availability, and motivational factors.
 
 ### Common Logical Fallacies
@@ -49,13 +49,13 @@
 
 ### Warning Signs of Pseudoscience
 
-* Overuse of *ad hoc* immunising hypotheses (explaining away negative findings)
-* Exaggerated claims
-* Over-reliance on anecdotes rather than controlled studies
-* Lack of peer review by other scholars
-* Lack of self-correction
-* Use of scientific-sounding jargon without substance
-* Talk of **‘proof’** instead of **‘evidence’**
+* **Overuse of *ad hoc* immunising hypotheses:** Adding convenient excuses to explain away negative or disconfirming evidence.
+* **Exaggerated claims:** Making sweeping promises far beyond what the data can support.
+* **Over-reliance on anecdotes:** Treating personal stories or testimonials as sufficient evidence instead of controlled studies.
+* **Lack of peer review:** Avoiding independent scrutiny and critique by other scholars in the field.
+* **Lack of self-correction:** Holding onto claims unchanged even when contradicted by new evidence.
+* **Psychobabble / scientific-sounding jargon:** Using technical-sounding terms without clear, testable meaning.
+* **Talk of ‘proof’ instead of ‘evidence’:** Claiming absolute certainty rather than probabilistic, falsifiable support.
 
 ## 3. Thinking Scientifically in Psychology
 

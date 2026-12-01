@@ -129,7 +129,11 @@ From V1–V3, visual processing splits into the **Dorsal ("where")** pathway (vi
 
 ### Perceptual Constancy & Processing
 
-* **Perceptual Constancy:** Perceiving stable object properties despite changing sensory input (**size, shape, colour, distance, and auditory constancy**).
+* **Perceptual Constancy:** Perceiving object properties as stable despite changing sensory input:
+  * **Size constancy:** An object appears the same size even as its distance (and retinal image size) changes.
+  * **Shape constancy:** An object appears to keep its shape despite changing viewing angles (e.g., a swinging door still looks rectangular rather than trapezoidal).
+  * **Colour constancy:** Perceived colour remains relatively stable under changing lighting conditions.
+  * **Distance & auditory constancy:** Stable perception of spatial distance and sound qualities despite changing cues.
 * **Attention & Expectation:** E.g., the **cocktail party effect** (filtering background noise while still detecting salient cues like your own name).
 * **Bottom-Up vs. Top-Down Processing:**
   * **Bottom-up:** Assembling raw sensory features into a percept (*"What am I seeing?"*).

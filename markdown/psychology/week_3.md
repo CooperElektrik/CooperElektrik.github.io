@@ -22,8 +22,16 @@
 ### Structure & Types of Neurons
 
 * **Signal Direction:** Dendrites $\rightarrow$ Soma (cell body) $\rightarrow$ Axon $\rightarrow$ Axon terminals.
-* **Key Parts:** Dendrites, Nucleus, Soma (cell body), Axon, Myelin sheaths, Axon terminals.
-* **Three Types:** Motor neurons, Sensory neurons, Interneurons.
+* **Key Parts:**
+  * **Dendrites:** Branching fibres that receive incoming chemical signals from other neurons.
+  * **Soma (cell body) & Nucleus:** Houses genetic material and integrates incoming signals.
+  * **Axon:** Long fibre that conducts electrical impulses (action potentials) away from the soma.
+  * **Myelin sheaths:** Insulating fatty layers around the axon that speed up electrical transmission.
+  * **Axon terminals:** Endpoints that release neurotransmitters into the synapse.
+* **Three Types:**
+  * **Sensory (afferent) neurons:** Carry sensory information from receptors to the CNS.
+  * **Motor (efferent) neurons:** Carry commands from the CNS to muscles and glands.
+  * **Interneurons:** Connect and process signals between neurons within the CNS.
 
 ### Synaptic Transmission
 
@@ -76,7 +84,11 @@
    * **Hypothalamus:** Regulates body temperature, hunger, thirst, and sexual behaviour.
    * **Amygdala:** Influences motivation, emotional control, fear responses, and interpretation of nonverbal emotional expressions.
    * **Hippocampus:** Essential for learning and memory.
-2. **Four Lobes of the Cerebral Cortex:** Frontal, Parietal, Occipital, Temporal.
+2. **Four Lobes of the Cerebral Cortex:**
+   * **Frontal Lobe:** Executive functioning, decision-making, personality, and voluntary motor control.
+   * **Parietal Lobe:** Somatosensory processing (touch, pain, temperature) and spatial awareness.
+   * **Occipital Lobe:** Visual processing.
+   * **Temporal Lobe:** Auditory processing, language comprehension, and memory.
 3. **Functional Cortical Areas *(Lilienfeld et al., 2019)*:**
    * **Prefrontal cortex:** Behaviour, planning, and personality.
    * **Broca’s area:** Speech production.

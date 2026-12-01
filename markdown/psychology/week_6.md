@@ -31,16 +31,9 @@ In **1968**, **Atkinson and Shiffrin** proposed a model of memory including diff
 
 ### Flow of Information & Loss Mechanisms
 
-*(Diagram: Information Processing Model)*
-
-* $\text{Sensory input} \rightarrow \textbf{Sensory Memory}$
-  * *Loss:* Unattended information is lost.
-* $\xrightarrow{\text{Attention}} \textbf{Short-Term Memory}$
-  * *Retention:* **Maintenance rehearsal** loops information within STM.
-  * *Loss:* Unrehearsed information is lost.
-* $\xrightarrow{\text{Encoding}} \textbf{Long-Term Memory}$
-  * *Recall:* $\xleftarrow{\text{Retrieval}}$ brings information back from LTM to STM.
-  * *Loss:* Some information may be lost over time.
+* $\text{Sensory input} \rightarrow \textbf{Sensory Memory}$ *(unattended information is lost)*
+* $\xrightarrow{\text{Attention}} \textbf{Short-Term Memory}$ *(maintained by rehearsal; unrehearsed information is lost)*
+* $\xrightarrow{\text{Encoding}} \textbf{Long-Term Memory}$ *(recalled back to STM via $\textbf{Retrieval}$; some information may decay or become inaccessible)*
 
 ### Sensory Memory
 
@@ -56,20 +49,11 @@ In **1968**, **Atkinson and Shiffrin** proposed a model of memory including diff
 
 * **Storage time:** $20 \text{ – } 30\text{ seconds}$ without rehearsal.
 * **Capacity:** Assessed by the **digit-span task**; average of $7 \pm 2$ items.
-  * *Digit-span test sequences shown:*
-    * `2149`
-    * `39678`
-    * `649784`
-    * `7382015`
-    * `84261432`
-    * `482392807`
-    * `5852981637`
 * **Factors Governing STM:**
-  * Information in STM is subject to **limited capacity**.
-  * **The role of chunking:** Grouping individual items into larger meaningful units (e.g., formatting `0905718962` as `090.571.8962`).
-  * **Duration is helped by rehearsal:**
-    * **Maintenance rehearsal**
-    * **Elaborative rehearsal**
+  * **Limited capacity** and **chunking:** Grouping individual items into larger meaningful units expands effective capacity (e.g., formatting `0905718962` as `090.571.8962`).
+  * **Rehearsal:**
+    * **Maintenance rehearsal:** Repeating information verbatim to keep it active in STM.
+    * **Elaborative rehearsal:** Linking new information to existing knowledge and meaning to promote transfer into LTM.
 
 ### Long-Term Memory (LTM)
 
@@ -80,40 +64,21 @@ In **1968**, **Atkinson and Shiffrin** proposed a model of memory including diff
 
 ### Primacy and Recency Effects (Serial Position Effect)
 
-* **Evidence for a difference between STM and LTM:** Serial position effect.
-* **Practice Word List (15 words):**
-  1. barrier
-  2. children
-  3. diet
-  4. ground
-  5. folio
-  6. meter
-  7. journey
-  8. hair
-  9. phoenix
-  10. crossbow
-  11. doorbell
-  12. muffle
-  13. mouse
-  14. menu
-  15. airplane
-* **Serial Position Curve Breakdown:**
-  1. **Primacy effect (Beginning of list):** We can easily recall the first few items in a list because the opportunity to rehearse them increases the likelihood that they are transferred into long-term memory (**Rehearsal allows transfer into LTM**).
-  2. **Recency effect (End of list):** We can easily recall items near the end of a list because they are still contained in short-term memory (**More recently encoded information remains in STM**).
-  3. **Middle of list:** Items in the middle of the list are the hardest to recall because (a) they were presented too long ago to still be in short-term memory and (b) so many items came before and after them that there was little opportunity for rehearsal, limiting transfer into LTM.
+* **Evidence for a difference between STM and LTM:** When recalling a list of items, recall is highest for the beginning and end of the list (forming a U-shaped **serial position curve**):
+  1. **Primacy effect (Beginning of list):** Early items are easily recalled because greater opportunity for rehearsal transfers them into **LTM**.
+  2. **Recency effect (End of list):** Recent items are easily recalled because they are still active in **STM**.
+  3. **Middle of list:** Hardest to recall because they were presented too long ago to remain in STM, yet received too little rehearsal to transfer reliably into LTM.
 
 ### Types of Long-Term Memory
 
-*(Diagram: Taxonomy of LTM)*
-
-* **Explicit (Declarative):**
-  * **Semantic**
-  * **Episodic**
-* **Implicit (Non-declarative):**
-  * **Procedural**
-  * **Priming**
-  * **Conditioning**
-  * **Habituation**
+* **Explicit (Declarative — conscious recall):**
+  * **Semantic:** General facts and world knowledge (e.g., vocabulary, concepts).
+  * **Episodic:** Personal experiences and autobiographical events tied to a time and place.
+* **Implicit (Non-declarative — unconscious expression):**
+  * **Procedural:** Motor skills and habits (e.g., riding a bike).
+  * **Priming:** Prior exposure to a stimulus influences a later response.
+  * **Conditioning:** Learned associations between stimuli or behaviours and outcomes.
+  * **Habituation:** Decreased response to a repeated, harmless stimulus.
 
 ## 2. Processes of Memory
 
@@ -145,9 +110,9 @@ In **1968**, **Atkinson and Shiffrin** proposed a model of memory including diff
   * **Recognition:** Recognise old knowledge.
   * **Recall:** Try to pull out the old knowledge.
 * **Retrieval cues:**
-  * **Priming**
-  * **Context-dependent**
-  * **State-dependent**
+  * **Priming:** Exposure to a related cue activates associated memories.
+  * **Context-dependent:** Recall improves when the external environment matches the encoding environment.
+  * **State-dependent:** Recall improves when internal physiological/mood state matches the encoding state.
 
 ## 3. Working Memory
 
