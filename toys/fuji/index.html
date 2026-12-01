@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Film</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="workspace">
+    <section class="stage" id="dropZone" aria-label="Image viewport">
+      <div class="canvas-frame" id="canvasFrame">
+        <canvas id="glCanvas" hidden></canvas>
+        <div class="empty-state" id="emptyState">
+          <p>Drop a JPEG, PNG, or WebP here</p>
+          <label class="tool-btn file-label">
+            Open photo
+            <input type="file" id="emptyFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+          </label>
+        </div>
+        <div class="split-line" id="splitLine" hidden>
+          <div class="split-handle" role="slider" aria-label="Before and after split position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M5 3.5L2 7L5 10.5M9 3.5L12 7L9 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="drop-overlay" id="dropOverlay" hidden>
+          <span>Drop JPEG, PNG, or WebP</span>
+        </div>
+      </div>
+
+      <footer class="stage-meta">
+        <span id="metaDims" class="tabular-nums">No image loaded</span>
+        <span id="metaExif" class="tabular-nums"></span>
+      </footer>
+    </section>
+
+    <aside class="inspector" aria-label="Controls">
+      <details class="inspector-section" open>
+        <summary class="section-head">
+          <h2>Presets</h2>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="section-body">
+          <div class="preset-select-row">
+            <label class="sr-only" for="presetSelect">Saved presets</label>
+            <select id="presetSelect" class="full-select"></select>
+            <button type="button" id="deletePresetBtn" class="text-btn" hidden>Delete</button>
+          </div>
+          <div class="preset-save-row">
+            <label class="sr-only" for="presetNameInput">Preset name</label>
+            <input type="text" id="presetNameInput" class="bank-name-input" maxlength="40" placeholder="Preset name">
+            <button type="button" id="savePresetBtn" class="tool-btn">Save</button>
+            <button type="button" id="resetDefaultBtn" class="text-btn">Reset</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="inspector-section" open>
+        <summary class="section-head">
+          <h2>Histogram</h2>
+          <span id="activeSimReadout" class="readout tabular-nums">Provia</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="section-body">
+          <canvas id="histCanvas" class="hist-canvas" width="320" height="72"></canvas>
+        </div>
+      </details>
+
+      <details class="inspector-section" open>
+        <summary class="section-head">
+          <h2>Film simulation</h2>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="section-body">
+          <label class="sr-only" for="filmSimSelect">Film simulation</label>
+          <select id="filmSimSelect" class="full-select"></select>
+
+          <div id="bwControls" class="sub-controls" hidden>
+            <div class="control-row">
+              <span class="control-label">Color filter</span>
+              <div class="segmented" id="bwFilterSeg" role="radiogroup" aria-label="B&W color filter"></div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="bwTintRange">Monochromatic WC</label>
+                <span id="bwTintVal" class="readout tabular-nums">0</span>
+              </div>
+              <input type="range" id="bwTintRange" min="-9" max="9" step="1" value="0">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="bwMgTintRange">Monochromatic MG</label>
+                <span id="bwMgTintVal" class="readout tabular-nums">0</span>
+              </div>
+              <input type="range" id="bwMgTintRange" min="-9" max="9" step="1" value="0">
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="inspector-section" open>
+        <summary class="section-head">
+          <h2>White balance</h2>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="section-body">
+          <div class="wb-layout">
+            <div class="wb-fields">
+              <label class="sr-only" for="wbPresetSelect">White balance preset</label>
+              <select id="wbPresetSelect" class="full-select">
+                <option value="auto">Auto</option>
+                <option value="auto_white">Auto (White Priority)</option>
+                <option value="auto_ambience">Auto (Ambience Priority)</option>
+                <option value="daylight">Daylight</option>
+                <option value="shade">Shade</option>
+                <option value="fl1">Fluorescent 1</option>
+                <option value="fl2">Fluorescent 2</option>
+                <option value="fl3">Fluorescent 3</option>
+                <option value="incandescent">Incandescent</option>
+                <option value="underwater">Underwater</option>
+                <option value="custom">Color Temp (K)</option>
+              </select>
+              <div id="wbTempRow" class="slider-row" hidden>
+                <div class="slider-head">
+                  <label for="wbTempRange">Kelvin</label>
+                  <span id="wbTempVal" class="readout tabular-nums">5500K</span>
+                </div>
+                <input type="range" id="wbTempRange" min="2500" max="10000" step="100" value="5500">
+              </div>
+              <div class="wb-coords-row">
+                <div class="wb-coords tabular-nums">
+                  <span>R <strong id="wbRVal">0</strong></span>
+                  <span>B <strong id="wbBVal">0</strong></span>
+                </div>
+                <button type="button" id="wbResetBtn" class="text-btn">Center</button>
+              </div>
+            </div>
+            <div class="wb-pad" id="wbPad" role="application" aria-label="White balance Red-Cyan and Blue-Yellow shift grid" tabindex="0">
+              <div class="wb-axis-x"></div>
+              <div class="wb-axis-y"></div>
+              <div class="wb-reticle" id="wbReticle"></div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="inspector-section" open>
+        <summary class="section-head">
+          <h2>Tone &amp; dynamic range</h2>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="section-body">
+          <div class="control-row">
+            <span class="control-label">Dynamic range</span>
+            <div class="segmented" id="drModeSeg" role="radiogroup" aria-label="Dynamic range"></div>
+          </div>
+          <div class="control-row">
+            <span class="control-label">D range priority</span>
+            <div class="segmented" id="drPrioSeg" role="radiogroup" aria-label="D range priority"></div>
+          </div>
+
+          <div class="tone-curve-wrap">
+            <svg id="toneCurveSvg" class="tone-curve-svg" viewBox="0 0 120 64" aria-hidden="true">
+              <line x1="0" y1="64" x2="120" y2="0" stroke="#2C3036" stroke-width="1" stroke-dasharray="2 2"/>
+              <path id="toneCurvePath" d="M0,64 L120,0" fill="none" stroke="#10B981" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+            <div class="tone-sliders">
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="highlightRange">Highlight tone</label>
+                  <span id="highlightVal" class="readout tabular-nums">0</span>
+                </div>
+                <input type="range" id="highlightRange" min="-2" max="4" step="0.5" value="0">
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="shadowRange">Shadow tone</label>
+                  <span id="shadowVal" class="readout tabular-nums">0</span>
+                </div>
+                <input type="range" id="shadowRange" min="-2" max="4" step="0.5" value="0">
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="inspector-section" open>
+        <summary class="section-head">
+          <h2>Color &amp; detail</h2>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="section-body">
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="colorRange">Color</label>
+              <span id="colorVal" class="readout tabular-nums">0</span>
+            </div>
+            <input type="range" id="colorRange" min="-4" max="4" step="1" value="0">
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">Color chrome effect</span>
+            <div class="segmented" id="colorChromeSeg" role="radiogroup" aria-label="Color chrome effect"></div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">Color chrome FX blue</span>
+            <div class="segmented" id="colorChromeBlueSeg" role="radiogroup" aria-label="Color chrome FX blue"></div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">Smooth skin effect</span>
+            <div class="segmented" id="smoothSkinSeg" role="radiogroup" aria-label="Smooth skin effect"></div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="clarityRange">Clarity</label>
+              <span id="clarityVal" class="readout tabular-nums">0</span>
+            </div>
+            <input type="range" id="clarityRange" min="-5" max="5" step="1" value="0">
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="sharpnessRange">Sharpness</label>
+              <span id="sharpnessVal" class="readout tabular-nums">0</span>
+            </div>
+            <input type="range" id="sharpnessRange" min="-4" max="4" step="1" value="0">
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="nrRange">Noise reduction</label>
+              <span id="nrVal" class="readout tabular-nums">0</span>
+            </div>
+            <input type="range" id="nrRange" min="-4" max="4" step="1" value="0">
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">Grain effect</span>
+            <div class="segmented" id="grainSeg" role="radiogroup" aria-label="Grain effect"></div>
+          </div>
+
+          <div id="grainSizeRow" class="control-row" hidden>
+            <span class="control-label">Grain size</span>
+            <div class="segmented" id="grainSizeSeg" role="radiogroup" aria-label="Grain size"></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="inspector-section" open>
+        <summary class="section-head">
+          <h2>Image &amp; export</h2>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="section-body">
+          <div class="action-grid">
+            <button type="button" id="compareBtn" class="tool-btn" aria-pressed="false">Split compare</button>
+            <button type="button" id="holdOrigBtn" class="tool-btn">Hold original</button>
+            <label class="tool-btn file-label">
+              Open photo
+              <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+            </label>
+            <button type="button" id="exportBtn" class="primary-btn">Export JPEG</button>
+          </div>
+          <a class="back-text-link" href="../../index.html">Back to home</a>
+        </div>
+      </details>
+    </aside>
+  </main>
+
+  <div class="exif-modal-backdrop" id="exifModal" hidden role="dialog" aria-modal="true" aria-labelledby="exifModalTitle">
+    <div class="exif-modal-card">
+      <header class="exif-modal-head">
+        <div class="exif-modal-title-wrap">
+          <h2 id="exifModalTitle">Detected EXIF</h2>
+          <p id="exifModalSubtitle" class="exif-modal-subtitle"></p>
+        </div>
+        <button type="button" id="exifModalCloseBtn" class="exif-modal-close" aria-label="Close EXIF details">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+      <div id="exifModalBody" class="exif-modal-body"></div>
+      <footer class="exif-modal-foot">
+        <button type="button" id="exifModalSkipSimBtn" class="tool-btn" hidden>Import without simulation</button>
+        <button type="button" id="exifModalDoneBtn" class="primary-btn">Done</button>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
