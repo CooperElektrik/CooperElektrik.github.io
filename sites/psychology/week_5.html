@@ -9,15 +9,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style.css">
     <style>
+body {
+    text-align: left;
+}
+
 h1 {
     font-weight: 500;
     line-height: 1.3;
     margin-top: 0.4em;
-    margin-bottom: 0.4em;
+    margin-bottom: 0.3em;
+}
+
+h2 {
+    margin-top: 1.8em;
 }
 
 h3, h4 {
     font-weight: 500;
+    margin-top: 1.3em;
+    margin-bottom: 0.4em;
 }
 
 .site-nav {
@@ -27,6 +37,34 @@ h3, h4 {
     display: flex;
     gap: 1em;
     flex-wrap: wrap;
+}
+
+.toc {
+    margin: 1.2em 0 1.6em;
+    padding: 0.6em 1em;
+    border-left: 4px solid var(--admon-rule);
+    font-size: 0.92em;
+}
+
+.toc-title {
+    font-weight: 600;
+    color: var(--admon-text);
+    margin-bottom: 0.3em;
+}
+
+.toc ul {
+    margin: 0.2em 0 0;
+    padding-left: 1.2em;
+}
+
+.page-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    margin: 2.5em 0 1.2em;
+    padding-top: 1em;
+    border-top: 1px solid var(--rule);
+    font-size: 0.92em;
 }
 
 blockquote {
@@ -42,16 +80,20 @@ hr {
     margin: 1.8em 0;
 }
 
+.table-wrap {
+    overflow-x: auto;
+    margin: 1.2em 0;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 1.2em 0;
     font-size: 0.95em;
     text-align: left;
 }
 
 th, td {
-    padding: 0.5em 0.75em;
+    padding: 0.55em 0.75em;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
 }
@@ -125,8 +167,8 @@ li {
     <main>
 <h1>BESC1538: Foundations of Psychology – Week 5 Revision</h1>
 <p><strong>Topic:</strong> Cognitive Psychology I – Sensation &amp; Perception</p>
-<h2>Learning Objectives &amp; Session Outline</h2>
-<h3>Learning Objectives</h3>
+<h2 id="learning-objectives-session-outline">Learning Objectives &amp; Session Outline</h2>
+<h3 id="learning-objectives">Learning Objectives</h3>
 <ol>
 <li>Describe and differentiate sensation and perception.
 </li>
@@ -139,7 +181,7 @@ li {
 <li>Describe different types of visual problems.
 </li>
 </ol>
-<h3>Session Outline</h3>
+<h3 id="session-outline">Session Outline</h3>
 <ul>
 <li>Sensation &amp; perception
 </li>
@@ -152,50 +194,41 @@ li {
 <li>Principles of perceptual organisation
 </li>
 </ul>
-<h2>1. Sensation &amp; Perception</h2>
-<h3>Definitions &amp; Core Differences</h3>
+<nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ul>
+        <li><a href="#1-sensation-perception">1. Sensation &amp; Perception</a></li>
+        <li><a href="#2-vision-visual-perception">2. Vision &amp; Visual Perception</a></li>
+        <li><a href="#3-visual-problems-neglect-syndrome">3. Visual Problems: Neglect Syndrome</a></li>
+        <li><a href="#4-principles-of-perception">4. Principles of Perception</a></li>
+    </ul>
+</nav>
+<h2 id="1-sensation-perception">1. Sensation &amp; Perception</h2>
+<h3 id="definitions-core-differences">Definitions &amp; Core Differences</h3>
 <ul>
-<li><strong>Sensation:</strong>
-<ul>
-<li>Occurs when receptor cells in sensory organs are stimulated and information is relayed to specialised centres in the brain for further processing.
+<li><strong>Sensation:</strong> Stimulation of sensory receptor cells and relay of raw signals to specialised brain centres (uses basic senses).
 </li>
-<li>Uses basic senses.
+<li><strong>Perception:</strong> Selection, organisation, and interpretation of sensory input so it acquires meaning (uses higher cognitive processes: attention, organisation, interpretation).
+</li>
+<li><strong>Key Illustrations:</strong>
+<ul>
+<li><em>Dalmatian Dog Illusion:</em> Scattered black blotches (sensation) are organised into a coherent dog figure (perception).
+</li>
+<li><em>Visual Agnosia:</em> Patients show intact elementary sensation when copying shapes, but draw fragmented lines because they cannot integrate features into a meaningful whole.
 </li>
 </ul>
 </li>
-<li><strong>Perception:</strong>
+</ul>
+<h2 id="2-vision-visual-perception">2. Vision &amp; Visual Perception</h2>
+<h3 id="anatomy-of-the-eye-retina">Anatomy of the Eye &amp; Retina</h3>
 <ul>
-<li>The process by which the organism selects and interprets sensory input so that it acquires meaning.
+<li><strong>Path of Light:</strong> Cornea $\rightarrow$ Pupil (regulated by Iris) $\rightarrow$ Lens (focuses an inverted image) $\rightarrow$ Retina.
 </li>
-<li>Uses higher cognitive processes: attention, organisation, interpretation, etc.
-</li>
-</ul>
-</li>
-</ul>
-<h3>Visual Examples: Sensation vs. Perception</h3>
+<li><strong>Retinal Layers (back to front):</strong>
 <ol>
-<li><strong>The Dalmatian Dog Illusion:</strong> A collection of black blotches on a white background (raw sensory input) that the brain organizes and interprets as a sniffing Dalmatian dog (perception).
-</li>
-<li><strong>Visual Agnosia Copying Task:</strong> Clinical examples comparing target stimuli (a house/triangle-and-rectangle figure, letters/numbers <code>A</code>, <code>B</code>, <code>X</code>, <code>O</code>, <code>3</code>, <code>4</code>, and silhouettes of a circle, square, diamond, T-shape, round ornament, and key) with copies drawn by a patient with visual agnosia. While elementary sensory registration occurs, the patient produces fragmented, disjointed lines and scribbles because they cannot integrate the features into a meaningful whole object.
-</li>
-</ol>
-<h2>2. Vision &amp; Visual Perception</h2>
-<h3>Anatomy of the Eye &amp; Visual Processing</h3>
-<p><em>(Diagram: The Human Eye – Figure 1)</em></p>
-<ul>
-<li><strong>Path of Light:</strong> Light rays from an external object (e.g., a cyclist) pass through the <strong>cornea</strong>, <strong>pupil</strong> (regulated by the <strong>iris</strong>), and <strong>lens</strong>, which focuses an inverted image onto the <strong>retina</strong> at the back of the eye.
-</li>
-<li><strong>Key Structures Labeled:</strong> Cornea, Iris, Pupil, Lens, Retina, Eye Muscle, Optic Nerve.
-</li>
-</ul>
-<h3>Structure of the Retina</h3>
-<p><em>(Diagram: Section of Retina)</em></p>
-<ul>
-<li><strong>Layers &amp; Cell Types (from back to front / light processing):</strong>
-<ul>
 <li><strong>RPE (Retinal Pigment Epithelium)</strong>
 </li>
-<li><strong>Photoreceptors</strong> (rods and cones: red, green, blue)
+<li><strong>Photoreceptors</strong> (rods; red, green, and blue cones)
 </li>
 <li><strong>Bipolar cells</strong>
 </li>
@@ -203,114 +236,68 @@ li {
 </li>
 <li><strong>Ganglion cells</strong> (axons form the optic nerve)
 </li>
-</ul>
+</ol>
 </li>
 </ul>
-<h3>Nature of Light</h3>
+<h3 id="nature-of-light">Nature of Light</h3>
 <ul>
 <li><strong>Wave Properties:</strong>
 <ul>
-<li><strong>Frequency:</strong> Number of wave cycles per unit of time.
+<li><strong>Frequency:</strong> Wave cycles per unit time.
 </li>
-<li><strong>Wavelength:</strong> Distance between two consecutive wave peaks.
+<li><strong>Wavelength:</strong> Distance between consecutive peaks (determines hue).
 </li>
-<li><strong>Amplitude:</strong> Height of the wave (corresponds to brightness/intensity).
+<li><strong>Amplitude:</strong> Wave height (determines brightness/intensity).
 </li>
-<li><strong>Wave speed:</strong> Speed at which the light wave travels.
+<li><strong>Wave speed:</strong> Speed of light propagation.
 </li>
 </ul>
 </li>
-<li><strong>Electromagnetic Spectrum &amp; Visible Light (Wavelength in Nanometers):</strong>
+<li><strong>Visible Spectrum:</strong> Sits between <strong>Infrared</strong> and <strong>Ultraviolet</strong> on the electromagnetic spectrum (from Red ~$700\text{ nm}$ down through Orange $600\text{ nm}$, Yellow $580\text{ nm}$, Green $550\text{ nm}$, Cyan $475\text{ nm}$, Blue $450\text{ nm}$, to Violet ~$400\text{ nm}$).
+</li>
+</ul>
+<h3 id="key-terms-feature-detection">Key Terms &amp; Feature Detection</h3>
 <ul>
-<li>Visible light sits between <strong>Infrared</strong> (longer wavelengths) and <strong>Ultraviolet</strong> (shorter wavelengths) on the broader spectrum (Radio Waves, Microwaves, Infrared, <strong>Visible Light</strong>, Ultraviolet, X-Rays, Gamma Rays).
+<li><strong>Transduction:</strong> Converting external energy or chemical stimuli into neural activity.
 </li>
-<li><strong>Visible Spectrum Wavelengths:</strong>
-<ul>
-<li>Red: $700\text{ nm}$
+<li><strong>Lateralisation:</strong> Localisation of a function to one hemisphere/side over the other.
 </li>
-<li>Orange: $600\text{ nm}$
+<li><strong>Parallel processing:</strong> Simultaneous processing along multiple neural pathways.
 </li>
-<li>Yellow: $580\text{ nm}$
-</li>
-<li>Green: $550\text{ nm}$
-</li>
-<li>Cyan: $475\text{ nm}$
-</li>
-<li>Blue: $450\text{ nm}$
-</li>
-<li>Violet: $400\text{ nm}$
+<li><strong>Receptive field:</strong> The specific region of the visual field to which a neuron responds; higher-level receptive fields are built from lower-level cell inputs.
 </li>
 </ul>
-</li>
-</ul>
-</li>
-</ul>
-<h3>Key Terms</h3>
-<ul>
-<li><strong>Transduction:</strong> The process of converting an external energy or substance into neural activity.
-</li>
-<li><strong>Lateralisation:</strong> Localization of function or activity on one side of the body in preference to the other.
-</li>
-<li><strong>Parallel processing:</strong> Different pathways are processing at the same time.
-</li>
-</ul>
-<h3>Feature Detection</h3>
-<ul>
-<li>Retinal ganglion cells register information from their part of the visual field and send signals to the visual cortex.
-</li>
-<li>Each cell has a <strong>‘receptive field’</strong> to which it responds.
-</li>
-<li>The receptive field of a single cell at one level of the visual system is formed from input by cells at a lower level of the visual system.
-</li>
-</ul>
-<h3>How Vision Works: Pathways &amp; Models</h3>
+<h3 id="how-vision-works-pathways-models">How Vision Works: Pathways &amp; Models</h3>
 <h4>1. Hierarchical Models</h4>
+<p>$$\text{Eye} \rightarrow \text{Optic nerve} \rightarrow \text{Optic chiasm} \rightarrow \text{Optic tract} \rightarrow \text{Thalamus} \rightarrow \text{Optic radiations} \rightarrow \text{V1} \rightarrow \text{V2} \rightarrow \text{V3} \rightarrow \text{Temporal / Parietal / Frontal regions}$$</p>
 <ul>
-<li><strong>Visual Pathway Sequence:</strong>
+<li><strong>V1 (Primary visual cortex):</strong> Striate cortex.
 </li>
-</ul>
-<p>$$\text{Eye} \rightarrow \text{Optic nerve} \rightarrow \text{Optic chiasm} \rightarrow \text{Optic tract} \rightarrow \text{Thalamus} \rightarrow \text{Optic radiations} \rightarrow \text{Primary visual cortex (V1)} \rightarrow \text{Secondary visual cortex (V2)} \rightarrow \text{Tertiary visual cortex (V3)} \rightarrow \text{Temporal and parietal (and frontal) regions}$$</p>
-<ul>
-<li><strong>Cortical Visual Areas:</strong>
-<ul>
-<li><strong>Primary visual cortex (V1):</strong> Striate cortex.
+<li><strong>V2 (Secondary visual cortex):</strong> Prestriate / visual association cortex.
 </li>
-<li><strong>Secondary visual cortex (V2):</strong> Prestriate cortex / visual association cortex.
-</li>
-<li><strong>Tertiary visual cortex (V3):</strong> Extrastriate cortex / visual association cortex.
-</li>
-</ul>
+<li><strong>V3 (Tertiary visual cortex):</strong> Extrastriate / visual association cortex.
 </li>
 </ul>
 <h4>2. Forebrain Cortical Functional Areas <em>(Lilienfeld et al., 2019)</em></h4>
 <ul>
-<li><strong>Prefrontal cortex:</strong> Associated with various aspects of behavior and personality.
+<li><strong>Prefrontal cortex:</strong> Behaviour and personality.
 </li>
-<li><strong>Broca’s area:</strong> Vital for the formation of speech.
+<li><strong>Broca’s area:</strong> Speech production.
 </li>
-<li><strong>Motor cortex:</strong> Generates signals responsible for voluntary movements.
+<li><strong>Wernicke’s area:</strong> Spoken and written language comprehension.
 </li>
-<li><strong>Somatosensory cortex:</strong> Receives data about sensations in skin, muscles, and joints.
+<li><strong>Motor cortex:</strong> Voluntary movement.
 </li>
-<li><strong>Visual association cortex:</strong> Analyses visual data to form images.
+<li><strong>Somatosensory cortex:</strong> Skin, muscle, and joint sensations.
 </li>
-<li><strong>Wernicke’s area:</strong> Interprets spoken and written language.
+<li><strong>Visual cortex &amp; visual association cortex:</strong> Receives thalamic visual input and forms images.
 </li>
-<li><strong>Visual cortex:</strong> Receives nerve impulses from the visual thalamus.
-</li>
-<li><strong>Auditory association cortex:</strong> Analyses data about sound so that we can recognise words or melodies.
-</li>
-<li><strong>Primary auditory cortex:</strong> Detects discrete qualities of sound, such as pitch and volume.
+<li><strong>Primary auditory cortex &amp; auditory association cortex:</strong> Detects pitch/volume and analyses sound into words or melodies.
 </li>
 </ul>
 <h4>3. Two-Stream Hypothesis</h4>
-<p>From V1, V2, and V3, visual processing splits into two specialized streams:</p>
-<ul>
-<li><strong>Dorsal ("where") pathway:</strong> Projects through <strong>MT</strong> to the <strong>Posterior Parietal Cortex</strong>.
-</li>
-<li><strong>Ventral ("what") pathway:</strong> Projects through <strong>V4</strong> to the <strong>Inferior Temporal Cortex</strong>.
-</li>
-</ul>
+<p>From V1–V3, visual processing splits into the <strong>Dorsal ("where")</strong> pathway (via MT to Posterior Parietal Cortex) and the <strong>Ventral ("what")</strong> pathway (via V4 to Inferior Temporal Cortex):</p>
+<div class="table-wrap">
 <table>
 <thead><tr>
 <th style="text-align:left">Feature</th>
@@ -331,7 +318,7 @@ li {
 <tr>
 <td style="text-align:left"><strong>Primary Function</strong></td>
 <td style="text-align:left">Object identification</td>
-<td style="text-align:left">Movements</td>
+<td style="text-align:left">Visually guided movement</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Awareness</strong></td>
@@ -345,122 +332,88 @@ li {
 </tr>
 </tbody>
 </table>
+</div>
 <h4>4. Non-Hierarchical Processing</h4>
 <ul>
-<li><strong>Backprojections:</strong> Information flows back down the hierarchy, influencing earlier visual areas.
+<li><strong>Backprojections:</strong> Feedback from higher visual areas modulates earlier visual areas.
 </li>
-<li><strong>Shortcuts:</strong> Visual information bypasses some visual areas, ‘skipping’ straight to higher-order regions.
+<li><strong>Shortcuts:</strong> Visual signals bypass intermediate areas, projecting directly to higher-order regions.
 </li>
 </ul>
-<h2>3. Visual Problems: Neglect Syndrome</h2>
+<h2 id="3-visual-problems-neglect-syndrome">3. Visual Problems: Neglect Syndrome</h2>
 <ul>
-<li><strong>Cause:</strong> Damage to the <strong>right parietal cortex</strong> $\rightarrow$ failure to respond and orient to objects in the left visual field (<strong>contralesional space</strong>).
+<li><strong>Cause:</strong> Damage to the <strong>right parietal cortex</strong> $\rightarrow$ failure to attend or orient to the left visual field (<strong>contralesional space</strong>).
 </li>
-<li><strong>Types of Neglect Deficits:</strong>
+<li><strong>Types of Neglect:</strong>
 <ol>
 <li><strong>Sensory:</strong> Visual, auditory, and tactile neglect.
 </li>
-<li><strong>Memory and representational:</strong> Neglect of internal mental images (e.g., when asked to visualise a familiar town square from one perspective and identify objects, the patient ignores objects on the left side of their mental image).
+<li><strong>Representational / Memory:</strong> Ignoring the left side of recalled mental images.
 </li>
-<li><strong>Self-perception:</strong>
-<ul>
-<li>Neglect in self-grooming (e.g., only shaving or combing one side).
-</li>
-<li><strong>Motor neglect:</strong> Not using the body on the neglected side.
-</li>
-<li><strong>Somatophrenia:</strong> Denial of ownership of the contralateral limb.
-</li>
-</ul>
+<li><strong>Self-perception:</strong> Neglecting one side during grooming; <strong>motor neglect</strong> (disuse of one side); <strong>somatophrenia</strong> (denying ownership of the contralateral limb).
 </li>
 </ol>
 </li>
 </ul>
-<h2>4. Principles of Perception</h2>
-<h3>Perceptual Organisation: Basic Principles</h3>
+<h2 id="4-principles-of-perception">4. Principles of Perception</h2>
+<h3 id="perceptual-organisation-gestalt-principles">Perceptual Organisation &amp; Gestalt Principles</h3>
 <ol>
-<li><strong>Form perception:</strong> Gestalt Principles (proximity, similarity, closure, figure-ground, continuity, connectedness).
+<li><strong>Proximity:</strong> Nearby elements are grouped together.
 </li>
-<li><strong>Depth perception:</strong> Organisation of perception in 3D (monocular and binocular cues).
+<li><strong>Similarity:</strong> Similar-looking elements are grouped together.
 </li>
-<li><strong>Motion perception.</strong>
+<li><strong>Figure-ground:</strong> Separating an object (figure) from its background (ground).
 </li>
-<li><strong>Perceptual constancy:</strong> Changing sensations perceived as stable.
+<li><strong>Continuity:</strong> Perceiving smooth, continuous patterns rather than abrupt breaks.
 </li>
-</ol>
-<h3>Gestalt Principles</h3>
-<ol>
-<li><strong>Proximity:</strong> Elements close to one another are grouped together (e.g., vertical lines grouped into pairs).
+<li><strong>Closure:</strong> Filling in gaps to perceive a complete whole.
 </li>
-<li><strong>Similarity:</strong> Elements that look similar are grouped together (e.g., columns of triangles and circles).
-</li>
-<li><strong>Figure-ground:</strong> Distinguishing an object (figure) from its surroundings (ground) (e.g., Rubin's vase / two faces).
-</li>
-<li><strong>Continuity:</strong> Perception of smooth, continuous patterns rather than discontinuous ones (e.g., a continuous wave line crossing a straight line).
-</li>
-<li><strong>Closure:</strong> Filling in gaps to perceive a complete, whole object (e.g., brackets perceived as rectangles).
-</li>
-<li><strong>Connectedness:</strong> Uniform and linked spots, lines, or areas are perceived as a single unit (e.g., pairs of dots connected by lines).
+<li><strong>Connectedness:</strong> Linked elements are perceived as a single unit.
 </li>
 </ol>
-<h3>Depth Perception Cues</h3>
-<h4>Binocular Cues (Require both eyes)</h4>
+<h3 id="depth-perception-cues">Depth Perception Cues</h3>
 <ul>
-<li><strong>Convergence:</strong> Inward turning of the eyes when focusing on a close object compared to a distant object <em>(paired with <strong>Accommodation</strong>, the changing shape of the lens)</em>.
+<li><strong>Binocular Cues (both eyes):</strong>
+<ul>
+<li><strong>Convergence:</strong> Inward eye turning for close objects (paired with lens <strong>accommodation</strong>).
 </li>
-<li><strong>Retinal disparity:</strong> The slight difference between the images projected onto the left eye and right eye due to their horizontal separation (e.g., holding a finger up and viewing it against a background of trees and a house with the left eye vs. the right eye).
+<li><strong>Retinal disparity:</strong> Slight difference between left and right retinal images.
 </li>
 </ul>
-<h4>Monocular Cues (Available to each eye alone)</h4>
+</li>
+<li><strong>Monocular Cues (one eye):</strong>
 <ul>
-<li><strong>Relative size:</strong> Closer objects cast a larger retinal image than distant objects of the same size.
+<li><strong>Relative size:</strong> Closer objects cast larger retinal images.
 </li>
-<li><strong>Interposition:</strong> An object that partially blocks another is perceived as closer.
+<li><strong>Interposition:</strong> Partially occluded objects appear further away.
 </li>
-<li><strong>Texture gradient:</strong> Fine details become progressively denser and less distinct with distance.
+<li><strong>Texture gradient:</strong> Surface detail becomes denser with distance.
 </li>
-<li><strong>Linear perspective:</strong> Parallel lines appear to converge as they recede into the distance (e.g., a tree-lined street or a checkered tunnel illusion).
+<li><strong>Linear perspective:</strong> Parallel lines appear to converge with distance.
 </li>
-<li><strong>Height in plane:</strong> Objects higher in the visual field (closer to the horizon) are perceived as further away.
+<li><strong>Height in plane:</strong> Objects closer to the horizon appear further away.
 </li>
-<li><strong>Light and shadow:</strong> Shading patterns provide cues about depth, three-dimensional form, and distance.
-</li>
-</ul>
-<h3>Perceptual Constancy</h3>
-<ul>
-<li><strong>Types:</strong>
-<ul>
-<li><strong>Size constancy</strong>
-</li>
-<li><strong>Shape constancy</strong> <em>(Illustrated by a door opening: even though the retinal image changes from a rectangle to a trapezoid as the door swings open, we still perceive the door as rectangular)</em>
-</li>
-<li><strong>Colour constancy</strong>
-</li>
-<li><strong>Distance constancy</strong>
-</li>
-<li><strong>Auditory constancy</strong>
+<li><strong>Light and shadow:</strong> Shading conveys 3D form and depth.
 </li>
 </ul>
 </li>
 </ul>
-<h3>How Perception Works: Attention, Expectation, and Processing</h3>
+<h3 id="perceptual-constancy-processing">Perceptual Constancy &amp; Processing</h3>
 <ul>
-<li><strong>Role of Attention and Expectation:</strong>
+<li><strong>Perceptual Constancy:</strong> Perceiving stable object properties despite changing sensory input (<strong>size, shape, colour, distance, and auditory constancy</strong>).
+</li>
+<li><strong>Attention &amp; Expectation:</strong> E.g., the <strong>cocktail party effect</strong> (filtering background noise while still detecting salient cues like your own name).
+</li>
+<li><strong>Bottom-Up vs. Top-Down Processing:</strong>
 <ul>
-<li>Example: <strong>Cocktail party effect</strong> (ability to focus auditory attention on a particular stimulus while filtering out a range of other stimuli, yet still noticing salient information like one's own name).
+<li><strong>Bottom-up:</strong> Assembling raw sensory features into a percept (<em>"What am I seeing?"</em>).
 </li>
-</ul>
-</li>
-<li><strong>Bottom-Up vs. Top-Down Processes:</strong>
-<ul>
-<li><strong>Bottom-up processing:</strong> Taking sensory information and then assembling and integrating it (<em>"What am I seeing?"</em>).
-</li>
-<li><strong>Top-down processing:</strong> Using models, ideas, and expectations to interpret sensory information (<em>"Is that something I’ve seen before?"</em>).
-</li>
-<li><strong>Context Illustration (<code>12 / 13 / 14</code> vs. <code>A / B / C</code>):</strong> An identical ambiguous central figure is perceived as the number <code>13</code> when read vertically between <code>12</code> and <code>14</code>, but perceived as the letter <code>B</code> when read horizontally between <code>A</code> and <code>C</code>, demonstrating top-down contextual influence.
+<li><strong>Top-down:</strong> Using expectations and context to interpret input (e.g., an ambiguous figure read as <code>13</code> between <code>12</code>/<code>14</code>, or <code>B</code> between <code>A</code>/<code>C</code>).
 </li>
 </ul>
 </li>
 </ul>
+<nav class="page-pager"><a href="week_4.html">&larr; BESC1538: Foundations of Psychology – Week 4 Lecture</a><a href="week_6.html">BESC1538: Foundations of Psychology – Week 6 Revision &rarr;</a></nav>
     </main>
 
     <footer>

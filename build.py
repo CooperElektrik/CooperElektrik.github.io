@@ -13,15 +13,25 @@ MARKDOWN_DIR = ROOT_DIR / "markdown"
 SITES_DIR = ROOT_DIR / "sites"
 
 EXTRA_CSS = """\
+body {
+    text-align: left;
+}
+
 h1 {
     font-weight: 500;
     line-height: 1.3;
     margin-top: 0.4em;
-    margin-bottom: 0.4em;
+    margin-bottom: 0.3em;
+}
+
+h2 {
+    margin-top: 1.8em;
 }
 
 h3, h4 {
     font-weight: 500;
+    margin-top: 1.3em;
+    margin-bottom: 0.4em;
 }
 
 .site-nav {
@@ -31,6 +41,34 @@ h3, h4 {
     display: flex;
     gap: 1em;
     flex-wrap: wrap;
+}
+
+.toc {
+    margin: 1.2em 0 1.6em;
+    padding: 0.6em 1em;
+    border-left: 4px solid var(--admon-rule);
+    font-size: 0.92em;
+}
+
+.toc-title {
+    font-weight: 600;
+    color: var(--admon-text);
+    margin-bottom: 0.3em;
+}
+
+.toc ul {
+    margin: 0.2em 0 0;
+    padding-left: 1.2em;
+}
+
+.page-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    margin: 2.5em 0 1.2em;
+    padding-top: 1em;
+    border-top: 1px solid var(--rule);
+    font-size: 0.92em;
 }
 
 blockquote {
@@ -46,16 +84,20 @@ hr {
     margin: 1.8em 0;
 }
 
+.table-wrap {
+    overflow-x: auto;
+    margin: 1.2em 0;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 1.2em 0;
     font-size: 0.95em;
     text-align: left;
 }
 
 th, td {
-    padding: 0.5em 0.75em;
+    padding: 0.55em 0.75em;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
 }
@@ -314,7 +356,10 @@ def markdown_to_html(md_text: str) -> str:
         m_head = _HEADING_RE.match(line)
         if m_head:
             level = len(m_head.group(1))
-            out.append(f"<h{level}>{parse_inline(m_head.group(2).strip())}</h{level}>")
+            raw_heading = m_head.group(2).strip()
+            slug = re.sub(r"[^a-z0-9]+", "-", raw_heading.lower()).strip("-")
+            id_attr = f' id="{slug}"' if level in (2, 3) and slug else ""
+            out.append(f"<h{level}{id_attr}>{parse_inline(raw_heading)}</h{level}>")
             i += 1
             continue
 
@@ -350,7 +395,7 @@ def markdown_to_html(md_text: str) -> str:
             while i < n and "|" in lines[i] and lines[i].strip():
                 rows.append(_split_table_row(lines[i]))
                 i += 1
-            table_html = ["<table>", "<thead><tr>"]
+            table_html = ['<div class="table-wrap">', "<table>", "<thead><tr>"]
             for col_idx, cell in enumerate(headers):
                 align = aligns[col_idx] if col_idx < len(aligns) else "left"
                 table_html.append(f'<th style="text-align:{align}">{parse_inline(cell)}</th>')
@@ -366,6 +411,7 @@ def markdown_to_html(md_text: str) -> str:
                     table_html.append("</tr>")
                 table_html.append("</tbody>")
             table_html.append("</table>")
+            table_html.append("</div>")
             out.append("\n".join(table_html))
             continue
 
@@ -454,7 +500,39 @@ def extract_meta(md_text: str, fallback_title: str) -> tuple[str, str]:
     return title, topic
 
 
-def render_page(title: str, body_html: str, subfolder: str, is_index: bool = False) -> str:
+def build_toc(body_html: str) -> str:
+    """Insert a compact Table of Contents for H2 sections."""
+    headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
+    toc_items = [
+        (slug, label)
+        for slug, label in headings
+        if slug != "learning-objectives-session-outline"
+    ]
+    if len(toc_items) < 2:
+        return body_html
+
+    links = "\n".join(
+        f'        <li><a href="#{slug}">{label}</a></li>'
+        for slug, label in toc_items
+    )
+    toc_html = (
+        '<nav class="toc" aria-label="Table of contents">\n'
+        '    <div class="toc-title">Contents</div>\n'
+        f"    <ul>\n{links}\n    </ul>\n"
+        "</nav>\n"
+    )
+    first_slug = toc_items[0][0]
+    target = f'<h2 id="{first_slug}">'
+    return body_html.replace(target, toc_html + target, 1)
+
+
+def render_page(
+    title: str,
+    body_html: str,
+    subfolder: str,
+    is_index: bool = False,
+    pager_html: str = "",
+) -> str:
     """Wrap body HTML in a full page styled like the main site."""
     nav_links = ['<a href="../../index.html">&larr; Home</a>']
     if not is_index:
@@ -485,6 +563,7 @@ def render_page(title: str, body_html: str, subfolder: str, is_index: bool = Fal
 
     <main>
 {body_html}
+{pager_html}
     </main>
 
     <footer>
@@ -508,19 +587,34 @@ def build_sites(markdown_dir: Path, sites_dir: Path) -> None:
         out_dir = sites_dir / folder.name
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        pages: list[tuple[str, str, str]] = []  # (filename, title, topic)
+        parsed_pages: list[tuple[str, str, str, str]] = []  # (filename, title, topic, body_html)
         for md_file in sorted(folder.glob("*.md")):
             md_text = md_file.read_text(encoding="utf-8")
             title, topic = extract_meta(md_text, md_file.stem.replace("_", " ").title())
-            body_html = markdown_to_html(md_text)
+            body_html = build_toc(markdown_to_html(md_text))
             html_name = f"{md_file.stem}.html"
-            page_html = render_page(title, body_html, folder.name)
-            (out_dir / html_name).write_text(page_html, encoding="utf-8")
-            pages.append((html_name, title, topic))
+            parsed_pages.append((html_name, title, topic, body_html))
 
-        if pages:
+        for idx, (html_name, title, _topic, body_html) in enumerate(parsed_pages):
+            prev_link = (
+                f'<a href="{html.escape(parsed_pages[idx - 1][0], quote=True)}">'
+                f"&larr; {html.escape(parsed_pages[idx - 1][1])}</a>"
+                if idx > 0
+                else "<span></span>"
+            )
+            next_link = (
+                f'<a href="{html.escape(parsed_pages[idx + 1][0], quote=True)}">'
+                f"{html.escape(parsed_pages[idx + 1][1])} &rarr;</a>"
+                if idx + 1 < len(parsed_pages)
+                else "<span></span>"
+            )
+            pager_html = f'<nav class="page-pager">{prev_link}{next_link}</nav>'
+            page_html = render_page(title, body_html, folder.name, pager_html=pager_html)
+            (out_dir / html_name).write_text(page_html, encoding="utf-8")
+
+        if parsed_pages:
             items = []
-            for html_name, title, topic in pages:
+            for html_name, title, topic, _body in parsed_pages:
                 topic_html = (
                     f' <span class="page-topic">&mdash; {html.escape(topic)}</span>'
                     if topic
@@ -536,7 +630,7 @@ def build_sites(markdown_dir: Path, sites_dir: Path) -> None:
             )
             index_html = render_page(folder.name.title(), index_body, folder.name, is_index=True)
             (out_dir / "index.html").write_text(index_html, encoding="utf-8")
-            print(f"Built {len(pages)} page(s) in {out_dir.relative_to(ROOT_DIR)}")
+            print(f"Built {len(parsed_pages)} page(s) in {out_dir.relative_to(ROOT_DIR)}")
 
 
 def main() -> None:

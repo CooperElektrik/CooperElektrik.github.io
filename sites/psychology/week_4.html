@@ -9,15 +9,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style.css">
     <style>
+body {
+    text-align: left;
+}
+
 h1 {
     font-weight: 500;
     line-height: 1.3;
     margin-top: 0.4em;
-    margin-bottom: 0.4em;
+    margin-bottom: 0.3em;
+}
+
+h2 {
+    margin-top: 1.8em;
 }
 
 h3, h4 {
     font-weight: 500;
+    margin-top: 1.3em;
+    margin-bottom: 0.4em;
 }
 
 .site-nav {
@@ -27,6 +37,34 @@ h3, h4 {
     display: flex;
     gap: 1em;
     flex-wrap: wrap;
+}
+
+.toc {
+    margin: 1.2em 0 1.6em;
+    padding: 0.6em 1em;
+    border-left: 4px solid var(--admon-rule);
+    font-size: 0.92em;
+}
+
+.toc-title {
+    font-weight: 600;
+    color: var(--admon-text);
+    margin-bottom: 0.3em;
+}
+
+.toc ul {
+    margin: 0.2em 0 0;
+    padding-left: 1.2em;
+}
+
+.page-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    margin: 2.5em 0 1.2em;
+    padding-top: 1em;
+    border-top: 1px solid var(--rule);
+    font-size: 0.92em;
 }
 
 blockquote {
@@ -42,16 +80,20 @@ hr {
     margin: 1.8em 0;
 }
 
+.table-wrap {
+    overflow-x: auto;
+    margin: 1.2em 0;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 1.2em 0;
     font-size: 0.95em;
     text-align: left;
 }
 
 th, td {
-    padding: 0.5em 0.75em;
+    padding: 0.55em 0.75em;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
 }
@@ -125,468 +167,185 @@ li {
     <main>
 <h1>BESC1538: Foundations of Psychology – Week 4 Lecture</h1>
 <p><strong>Topic:</strong> Biological Psychology II</p>
-<h2>Learning Objectives &amp; Session Outline</h2>
-<h3>Learning Objectives</h3>
-<p>By the end of this topic you should be able to:</p>
+<h2 id="learning-objectives-session-outline">Learning Objectives &amp; Session Outline</h2>
+<h3 id="learning-objectives">Learning Objectives</h3>
 <ol>
-<li>Describe what hormones are and how they affect behaviour <em>(not covered in lectures)</em>.
+<li>Describe what hormones are and how they affect behaviour.
 </li>
-<li>Identify the different brain-stimulating, -recording and -imaging techniques <em>(lecture 2)</em>.
+<li>Identify brain-stimulating, -recording, and -imaging techniques.
 </li>
-<li>Evaluate results demonstrating the brain’s localisation of function <em>(lectures 1 &amp; 2)</em>.
+<li>Evaluate evidence demonstrating localisation of brain function.
 </li>
-<li>Describe genes and how they influence psychological traits <em>(lecture 2)</em>.
+<li>Describe genes and how they influence psychological traits.
 </li>
-<li>Explain the concept of heritability and the misconceptions surrounding it <em>(partly covered in lecture 2)</em>.
+<li>Explain heritability and common misconceptions surrounding it.
 </li>
 </ol>
-<h3>Session Outline</h3>
+<h3 id="session-outline">Session Outline</h3>
 <ul>
-<li><strong>Week 3 Recap:</strong>
-<ul>
-<li>The case of Freya’s shopping addiction
+<li>Brain Tumours &amp; Aggression
 </li>
-<li>Phineas’s missing frontal lobe
+<li>The Limbic System &amp; Autonomic Nervous System
 </li>
-<li>Brave Sarah Scott is lost for words
+<li>Genetics, Anger, and Aggression (<em>MAOA</em>)
+</li>
+<li>Alcohol &amp; Brain Function
 </li>
 </ul>
-</li>
-<li><strong>Week 4 Topics:</strong>
+<nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ul>
+        <li><a href="#1-brain-tumours-aggression">1. Brain Tumours &amp; Aggression</a></li>
+        <li><a href="#2-the-limbic-system-autonomic-nervous-system">2. The Limbic System &amp; Autonomic Nervous System</a></li>
+        <li><a href="#3-genetics-anger-and-aggression">3. Genetics, Anger, and Aggression</a></li>
+        <li><a href="#4-alcohol-brain-function">4. Alcohol &amp; Brain Function</a></li>
+    </ul>
+</nav>
+<h2 id="1-brain-tumours-aggression">1. Brain Tumours &amp; Aggression</h2>
+<p>Clinical cases demonstrate how localised brain lesions or tumours—particularly in the <strong>temporal lobe</strong> and <strong>limbic structures</strong>—can produce sudden, severe behavioural changes:</p>
 <ul>
-<li>The anger of Ben Parry and the Bell Tower / Clock Tower Terrorist
+<li><strong>Ben Parry (5-year-old):</strong> Developed severe, uncharacteristic aggression and violent mood swings; returned to normal immediately after surgical removal of a brain tumour.
 </li>
-<li>A developing problem with alcohol
+<li><strong>Clinical Case 1 <em>(Nakaji et al., 2003)</em>:</strong> 13-year-old boy with seizures and extreme aggression; removing a tumour in the <strong>right medial temporal lobe</strong> eliminated both seizures and aggressive impulses.
 </li>
-</ul>
+<li><strong>Clinical Case 2 <em>(Nakaji et al., 2003)</em>:</strong> 5-year-old boy with unprovoked rage episodes; removing a tumour in the <strong>inferior temporal lobe</strong> stopped the rage fits.
 </li>
-</ul>
-<hr>
-<h2>Part 1: The Anger of Ben Parry and the Clock Tower Terrorist</h2>
-<h3>Case Studies of Brain Tumours and Aggression</h3>
-<h4>1. Five-Year-Old Ben Parry</h4>
-<ul>
-<li><strong>Background:</strong> Five-year-old Ben Parry's mum (Laura Parry, a beauty salon manager), dad (Neil), and big sister (Olivia) all admit they used to be "petrified" of him.
-</li>
-<li><strong>Symptoms:</strong> Little Ben had always been a well-mannered, happy, and loving child, but he started to become increasingly aggressive with abusive and violent mood swings. The family was left too scared to go out together because Ben's outbursts would leave them all in tears (<em>"The tiniest things would upset him ... He would shout and scream at us. He was so angry and abusive. It was horrible - I was watching my son turn into someone I didn't even recognise."</em>).
-</li>
-<li><strong>Diagnosis &amp; Outcome:</strong> Ben Parry was diagnosed with a brain tumour, which was removed surgically. Laura reported: <em>"From the moment he woke up, he was my loving and happy little boy again. It was remarkable."</em>
+<li><strong>Charles Whitman (1966):</strong> Experienced two years of escalating rage, irrational thoughts, and insatiable hunger before committing a mass shooting; autopsy revealed a <strong>glioblastoma</strong> pressing on his <strong>thalamus, hypothalamus, and amygdala</strong>.
 </li>
 </ul>
-<h4>2. Clinical Case 1 <em>(Nakaji et al., 2003)</em></h4>
-<ul>
-<li><strong>Patient:</strong> 13-year-old boy with a history of seizures since age 5.
-</li>
-<li><strong>Symptoms:</strong> He was so aggressive and antisocial that he was placed in restraints for up to 6 hours per day. He made multiple suicide attempts and attempted to commit violent acts against others, ranging from impulsive physical abuse of other children to an attempt to drop a brick on the head of an adult.
-</li>
-<li><strong>Diagnosis &amp; Outcome:</strong> Following removal of a tumour from the <strong>medial part of the temporal lobe</strong>, the seizures disappeared. He rejoined his family and performed much better academically. He remembered his previous antisocial behaviour, but no longer had aggressive impulses.
-</li>
-<li><em>(Brain scans shown: Pre-operative coronal MRI showing a bright tumour mass in the right medial temporal lobe [indicated by arrowhead in 1b], and post-operative MRI showing successful resection).</em>
-</li>
-</ul>
-<h4>3. Clinical Case 2 <em>(Nakaji et al., 2003)</em></h4>
-<ul>
-<li><strong>Patient:</strong> A 5-year-old boy with a 2-year history of aggressive behaviour.
-</li>
-<li><strong>Symptoms:</strong> Characterized by unprovoked screaming fits and episodic attacks of rage and violence against other children, which led to his eventual dismissal from 2 preschools.
-</li>
-<li><strong>Diagnosis &amp; Outcome:</strong> Following removal of a tumour from the <strong>inferior part of the temporal lobe</strong>, his fits of rage stopped. He performed well in a modified kindergarten setting with special education for math and reading, and graduated to a regular first-grade class.
-</li>
-<li><strong>Reference:</strong> Nakaji et al. (2003), <code>www.pediatrics.org/cgi/content/full/112/5/e430</code>
-</li>
-</ul>
-<h4>4. The Clock Tower Terrorist (Charles Whitman)</h4>
-<ul>
-<li><strong>The Incident:</strong> On 1st August 1966, Charles Whitman, a student and ex-Marine, fired down from the clock tower on the campus of the University of Texas, killing 14 people and wounding 31 others (one of whom died years later from complications related to his wounds). Earlier in the day, Whitman had killed his wife and his mother. The incident was one of the worst mass murders on US soil. <em>(Source: <code>https://www.britannica.com/event/Texas-Tower-shooting-of-1966</code>)</em>
-</li>
-<li><strong>Background &amp; Symptoms:</strong> Whitman was intelligent, well-behaved, good-looking, and widely liked by his friends. However, in the two years leading up to the incident, he began experiencing feelings of rage, confusion, and violent impulses. He was prescribed a variety of medications, which were ineffective. He also began experiencing insatiable hunger pangs and started to gain weight.
-</li>
-<li><strong>Diary Entry (written the night before the atrocity):</strong>
-</li>
-</ul>
-<blockquote>
-<p><em>"I do not really understand myself these days. I am supposed to be an average reasonable and intelligent young man. However, lately (I cannot recall when it started) I have been a victim of many unusual and irrational thoughts…. After one session I never saw the Doctor again, and since then I have been fighting my mental turmoil alone, and seemingly to no avail. After my death I wish that an autopsy would be performed on me to see if there is any visible physical disorder."</em></p>
-</blockquote>
-<ul>
-<li><strong>Autopsy Findings:</strong> Whitman was shot dead when the clock tower was stormed by armed police. An autopsy was performed, and a <strong>glioblastoma</strong> (brain tumour), the size of a pecan nut, was discovered pressing on his <strong>thalamus</strong>, <strong>hypothalamus</strong>, and <strong>amygdala</strong>.
-</li>
-</ul>
-<hr>
-<h2>Part 2: The Limbic System &amp; Autonomic Nervous System</h2>
-<p><strong>Core Question:</strong> <em>How can a tumour cause uncontrolled anger and aggression?</em> To evaluate this, we need to understand the roles of the <strong>limbic system</strong> and the <strong>autonomic nervous system (ANS)</strong> in influencing behaviour.</p>
-<h3>History &amp; Circuitry of the Limbic System</h3>
+<h2 id="2-the-limbic-system-autonomic-nervous-system">2. The Limbic System &amp; Autonomic Nervous System</h2>
+<p><strong>Core Question:</strong> <em>How can a tumour cause uncontrolled anger and aggression?</em> Through disruption of the <strong>limbic system</strong> and its modulation of the <strong>autonomic nervous system (ANS)</strong>.</p>
+<h3 id="history-circuitry">History &amp; Circuitry</h3>
 <ul>
 <li><strong>Paul Broca:</strong> Coined the term ‘limbic lobe’.
 </li>
-<li><strong>James Papez (1937):</strong> American neuroanatomist who confirmed this system by injecting rabies virus into the hippocampus of cats and tracking the spread of the virus, discovering a circuit (<strong>Papez’s Loop</strong>).
-</li>
-<li><strong>Papez's Vision:</strong> He envisaged that this circuit would <em>“constitute a harmonious mechanism which may elaborate the functions of central emotion, as well as participate in emotional expression.”</em>
-</li>
-<li><strong>Papez’s Loop Pathway:</strong>
+<li><strong>James Papez (1937):</strong> Tracked rabies virus spread in cat brains to identify <strong>Papez’s Loop</strong>, a circuit mediating central emotion and emotional expression:
 </li>
 </ul>
-<p>$$\text{Hippocampus} \rightarrow \text{Fornix} \rightarrow \text{Mammillary body} \rightarrow \text{Anterior nucleus of thalamus} \rightarrow \text{Cingulate gyrus} \rightarrow \text{(back to Hippocampus)}$$</p>
-<h3>Overview &amp; Main Components of the Limbic System</h3>
+<p>$$\text{Hippocampus} \rightarrow \text{Fornix} \rightarrow \text{Mammillary body} \rightarrow \text{Anterior nucleus of thalamus} \rightarrow \text{Cingulate gyrus} \rightarrow \text{Hippocampus}$$</p>
+<h3 id="main-components-functions">Main Components &amp; Functions</h3>
 <ul>
-<li><strong>Function:</strong> A group of interconnected regions of the brain collectively responsible for the emotions and responses associated with <strong>survival, reproduction, and memory</strong>.
+<li><strong>Overall Function:</strong> Interconnected regions governing emotions and behaviours for <strong>survival, reproduction, and memory</strong>, with direct <strong>olfactory input</strong> and strong modulatory control over the <strong>ANS</strong>.
 </li>
-<li><strong>Olfactory Input:</strong> Receives direct input from the olfactory system (olfactory bulb). Olfaction is a strong mediator of limbic behaviours.
+<li><strong>Core Structures:</strong> Cingulate gyrus, amygdala, cerebral cortex (frontal, olfactory), hippocampal formation, septal area, hypothalamus (mammillary nuclei), thalamus (anterior &amp; dorsomedial nuclei).
 </li>
-<li><strong>Autonomic Influence:</strong> Has a strong modulatory influence on the autonomic nervous system.
-</li>
-<li><strong>Main Components:</strong>
+</ul>
+<h3 id="key-structures-in-detail">Key Structures in Detail</h3>
+<h4>Septal Area</h4>
 <ul>
-<li>Cingulate gyrus
+<li>Connected to the <strong>ventral tegmental area (VTA)</strong>, central to reward and addiction <em>(Nolte, 2009)</em>.
 </li>
-<li>Amygdala
+<li>Stimulation produces <strong>pleasure, euphoria, and arousal</strong> (rats will bar-press up to $6,000\text{ times/hour}$ for electrode self-stimulation, ignoring severe dehydration).
 </li>
-<li>Cerebral cortex (frontal, olfactory)
-</li>
-<li>Hippocampal formation
-</li>
-<li>Septal area
-</li>
-<li>Hypothalamus (mainly mammillary nuclei)
-</li>
-<li>Thalamus (anterior &amp; dorsomedial nucleus)
-</li>
-<li><em>(Additional structures labeled in diagrams: Fornix, Septum, Olfactory bulb, Mammillary body)</em>
+<li>Contains binding sites for <strong>opiates</strong> (morphine, heroin) and <strong>stimulants</strong> (cocaine, methamphetamine); activation triggers synaptic <strong>dopamine</strong> release.
 </li>
 </ul>
-</li>
-</ul>
-<h3>Key Structures of the Limbic System in Detail</h3>
-<h4>1. Septal Area</h4>
+<h4>Amygdala</h4>
 <ul>
-<li><strong>Connections:</strong> Connected with the <strong>ventral tegmental area (VTA)</strong>, which is involved in addictive behaviours <em>(Source: Adapted from Nolte, The Human Brain, 2009)</em>.
+<li>Strongly connected to the <strong>olfactory system</strong>, <strong>hippocampus</strong> (memory), and <strong>hypothalamus</strong> (ANS).
 </li>
-<li><strong>Function:</strong> Stimulation of the septal area results in <strong>pleasure, lust, euphoria, and orgasm</strong>.
+<li><strong>Threat Evaluation (Fight, Fright, or Flight):</strong> Evaluates physical, social, or imagined threats subconsciously using prior experience. Visual threat signals split at the <strong>thalamus</strong> into a fast/direct route to the <strong>amygdala</strong> and a slower/detailed route via the <strong>visual cortex</strong> $\rightarrow$ <strong>amygdala</strong>, triggering changes in heart rate, blood pressure, and skeletal muscles.
 </li>
-<li><strong>Animal Research:</strong> Rats will perform up to $6,000$ bar-presses an hour to obtain self-stimulation of this region from implanted electrodes. They are not interested in drinking water, even when severely dehydrated.
+<li><strong>Bilateral Amygdalectomy:</strong> Once used to ‘tame’ violent aggression; causes emotional flatness, lack of fear, lack of empathy, social withdrawal, and eating changes (<strong>hyperphagia</strong> or <strong>hypophagia</strong>).
 </li>
-<li><strong>Drug Addiction:</strong> Binding sites exist for opiates (including morphine and heroin) and stimulants (cocaine, caffeine, methamphetamine [ICE]). Activation of opiate receptors causes synaptic release of dopamine in parts of the limbic system, especially the septal area ($=$ pleasure). <em>(Source: NIDA, Neurobiology of Drug Addiction)</em>
+<li><strong>Clinical Links:</strong> Hyper-reactive in <strong>PTSD</strong> and <strong>social phobia</strong>; altered volume in <strong>OCD</strong> and <strong>schizophrenia</strong>.
 </li>
 </ul>
-<h4>2. Amygdala</h4>
+<h3 id="the-autonomic-nervous-system-ans">The Autonomic Nervous System (ANS)</h3>
 <ul>
-<li><strong>Connections:</strong> Strongly connected with the <strong>olfactory system</strong> (smell), <strong>hippocampus</strong> (memory), and <strong>hypothalamus</strong> (ANS).
+<li>Regulates metabolism and adjusts energy output; largely unconscious, though strongly influenced by conscious threat/social perception via the limbic system and hypothalamus.
 </li>
-<li><strong>Threat Evaluation &amp; Fear Pathway:</strong> Plays a key role in evaluating threats (physical, social, or imagined) and changing behaviour accordingly to a <strong>fight, fright, or flight</strong> status. Much of this evaluation is done subconsciously and draws on previous experience.
+<li><strong>Sympathetic Division (‘Fight, fright, and flight’):</strong> Arousal/stress; primary postganglionic neurotransmitter is <strong>noradrenaline</strong>; originates in <strong>thoracic ($T_1\text{–}T_{12}$)</strong> and <strong>lumbar ($L_1\text{–}L_3$)</strong> spinal cord.
+</li>
+<li><strong>Parasympathetic Division (‘Rest and digest’):</strong> Calm/recovery; primary neurotransmitter is <strong>acetylcholine</strong>; originates in <strong>brainstem</strong> (cranial nerves III, VII, IX, X) and <strong>sacral ($S_2\text{–}S_4$)</strong> spinal cord.
+</li>
+</ul>
+<h2 id="3-genetics-anger-and-aggression">3. Genetics, Anger, and Aggression</h2>
+<h3 id="essential-genetics">Essential Genetics</h3>
 <ul>
-<li><em>Visual Threat Pathway Diagram (e.g., seeing a snake):</em> Eyes $\rightarrow$ Thalamus $\rightarrow$ splits into two pathways: a fast/direct route to the <strong>Amygdala</strong>, and a slower/detailed route via the <strong>Visual cortex</strong> $\rightarrow$ <strong>Amygdala</strong> $\rightarrow$ triggers changes in <strong>Heart rate</strong>, <strong>Blood Pressure (BP)</strong>, and <strong>Skeletal muscles</strong>.
+<li><strong>Chromosomes:</strong> $23$ pairs per cell ($22$ pairs of <strong>autosomes</strong> + $1$ pair of <strong>sex chromosomes</strong>: $XX$ female, $XY$ male).
 </li>
-<li><em>Example:</em> Generalised fear of spiders increases heart rate, sweating, and respiration. This modulation of autonomic function based on prior experience is different from the reflexive modulation by the hypothalamus (e.g., in response to overheating).
+<li><strong>Genes &amp; Alleles:</strong> Genes are DNA segments coding for specific proteins. <strong>Alleles</strong> are gene variants inherited from each parent; <strong>dominant</strong> alleles override <strong>recessive</strong> alleles in the observable <strong>phenotype</strong>.
+</li>
+<li><strong>X-Linked Inheritance:</strong> Recessive alleles on the X chromosome preferentially affect males because they lack a second X chromosome.
 </li>
 </ul>
-</li>
-<li><strong>Effects of Damage (Bilateral Amygdalectomies):</strong>
+<h3 id="the-warrior-gene-maoa">The ‘Warrior Gene’ (<em>MAOA</em>)</h3>
 <ul>
-<li>Once used to 'tame' violently aggressive individuals.
+<li><strong>Discovery (1993):</strong> First gene linked to antisocial behaviour, identified in a Dutch family with severe violence.
 </li>
-<li>Produces people who are <strong>emotionally flat</strong>, <strong>lack fear</strong>, <strong>lack empathy with others</strong>, are <strong>socially withdrawn</strong>, and are either <strong>hyperphagic</strong> (excessive eating) or <strong>hypophagic</strong> (reduced eating).
+<li><strong>Mechanism:</strong> The <strong>low-functioning <em>MAOA</em> allele</strong> is <strong>X-linked</strong>, reduces <strong>dopamine</strong> and <strong>serotonin</strong> metabolism/release in the limbic system, and increases reactivity to frustration or threat.
 </li>
-</ul>
+<li><strong>Neuroimaging <em>(Denson et al., 2014)</em>:</strong> Male carriers show over-activation in the <strong>amygdala</strong> and <strong>anterior cingulate cortex (ACC)</strong> during verbal abuse.
 </li>
-<li><strong>Clinical Implications:</strong>
+<li><strong>Behavioural Associations:</strong>
 <ul>
-<li>Implicated in anxiety disorders and phobias.
+<li><em>Tiihonen et al. (2015):</em> Low-functioning <em>MAOA</em> (with <em>CDH13</em>) was significantly associated with repeat violent offending ($2\text{–}4$ and $\ge 10$ violent crimes), accounting for ~$5\text{–}10\%$ of severe violent crime in Finland.
 </li>
-<li>Displays hyper-reactive responses in <strong>Post-traumatic stress disorder (PTSD)</strong> and <strong>social phobia</strong>.
-</li>
-<li>Displays altered volume in <strong>obsessive-compulsive disorder (OCD)</strong> and <strong>schizophrenia</strong>.
+<li><em>Beaver et al. (2014):</em> Carriers of the 2-repeat <em>MAOA</em> allele showed higher rates of severe violent behaviours.
 </li>
 </ul>
 </li>
 </ul>
-<h3>The Autonomic Nervous System (ANS)</h3>
+<h3 id="genetic-determinism-misconception-vs-fact">Genetic Determinism: Misconception vs. Fact</h3>
 <ul>
-<li><strong>General Responsibilities:</strong>
+<li><strong>Misconception:</strong> Genes directly cause criminal behaviour, removing personal responsibility.
+</li>
+<li><strong>Fact:</strong> Genes alter neuronal responsiveness and shift behavioural probabilities, but <strong>environment, development, and executive function</strong> jointly determine behaviour.
+</li>
+</ul>
+<h2 id="4-alcohol-brain-function">4. Alcohol &amp; Brain Function</h2>
+<p><em>Case context (Mike M.):</em> Early heavy drinking and high tolerance followed 30 years later by <strong>alcohol dependence</strong> and <strong>severe short-term memory loss</strong>.</p>
+<h3 id="1-effects-on-brain-function">1. Effects on Brain Function</h3>
 <ul>
-<li>Regulation of the body’s metabolism.
+<li><strong>Entry:</strong> Ethanol is a small, lipid-soluble molecule that crosses readily from blood into the brain.
 </li>
-<li>Adjusting the body’s energy requirements according to need.
+<li><strong>$\text{GABA}_A$ Receptor Potentiation:</strong> Ethanol binds to inhibitory <strong>$\text{GABA}_A$ receptors</strong> (present on ~$70\%$ of neurons), increasing receptor sensitivity and <strong>hyperpolarising</strong> neurons (pushing membrane potential below $-70\text{ mV}$, further from the $-55\text{ mV}$ action-potential threshold). This causes widespread depression of brain glucose metabolism.
 </li>
-<li>While we are generally unaware of ANS activity, it can be strongly influenced by conscious awareness (particularly by our perception of the social and physical environment).
-</li>
-</ul>
-</li>
-<li><strong>Two Main Divisions:</strong>
-<ol>
-<li><strong>Sympathetic Nervous System:</strong> ‘Fight, fright and flight’ (stress). Primary postganglionic neurotransmitter: <strong>noradrenaline</strong> (norepinephrine). Controlled largely at the <strong>thoracic</strong> (chest, $T_1\text{–}T_{12}$) and lumbar ($L_1\text{–}L_3$) levels of the spinal cord.
-</li>
-<li><strong>Parasympathetic Nervous System:</strong> ‘Rest and digest’ (calm). Primary neurotransmitter: <strong>acetylcholine</strong>. Originates from the <strong>brainstem</strong> (cranial nerves III, VII, IX, X) and the <strong>sacral</strong> (hips, $S_2\text{–}S_4$) levels of the spinal cord.
-</li>
-</ol>
-</li>
-</ul>
-<h4>Detailed Comparison of Sympathetic vs. Parasympathetic Actions <em>(Nolte, 2009, Fig 10-28 — marked "For interest only – not examinable")</em></h4>
-<table>
-<thead><tr>
-<th style="text-align:left">Structure</th>
-<th style="text-align:left">Sympathetic Action (Stress)</th>
-<th style="text-align:left">Parasympathetic Action (Calm)</th>
-</tr></thead>
-<tbody>
-<tr>
-<td style="text-align:left"><strong>Eye</strong></td>
-<td style="text-align:left">Dilates pupil and elevates eyelid</td>
-<td style="text-align:left">Constricts pupil</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Lacrimal glands</strong></td>
-<td style="text-align:left">Slight increase</td>
-<td style="text-align:left">Increases tear secretion</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Salivary glands</strong></td>
-<td style="text-align:left">Secretion of thick saliva</td>
-<td style="text-align:left">Secretion of watery saliva</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Heart</strong></td>
-<td style="text-align:left">Increases rate and force of contraction</td>
-<td style="text-align:left">Decreases rate and force of contraction</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Bronchi of lungs</strong></td>
-<td style="text-align:left">Bronchodilation</td>
-<td style="text-align:left">Bronchoconstriction and bronchosecretion</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Liver &amp; pancreas</strong></td>
-<td style="text-align:left">Glycogenolysis and glycolysis</td>
-<td style="text-align:left">Gluconeogenesis</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Sweat glands</strong></td>
-<td style="text-align:left">Increases secretion</td>
-<td style="text-align:left">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Piloerector muscles</strong></td>
-<td style="text-align:left">Contract (goose bumps)</td>
-<td style="text-align:left">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Adrenal medulla</strong></td>
-<td style="text-align:left">Secretes adrenaline into bloodstream</td>
-<td style="text-align:left">—</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Bladder</strong></td>
-<td style="text-align:left">Constricts sphincter</td>
-<td style="text-align:left">Relaxes sphincter (micturition)</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Reproductive organs</strong></td>
-<td style="text-align:left">Facilitates erection and ejaculation; facilitates orgasm, cervical dilation</td>
-<td style="text-align:left">Facilitates tumescence of penis and clitoris; glandular secretion</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Gastrointestinal tract</strong></td>
-<td style="text-align:left">Decreases motility and secretion</td>
-<td style="text-align:left">Increases motility and secretion</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>Arteries</strong></td>
-<td style="text-align:left">Vasoconstriction in most places (increases blood pressure), but vasodilation in skeletal muscle</td>
-<td style="text-align:left">Vasodilation (but only in the intestine), no effect on other arteries</td>
-</tr>
-</tbody>
-</table>
+<li><strong>Region-Specific Effects:</strong>
 <ul>
-<li><strong>Key Points on the ANS:</strong>
+<li><strong>Limbic circuits:</strong> Mild inhibition produces <strong>anxiolytic</strong> (relaxing) effects.
+</li>
+<li><strong>Motor cortex &amp; cerebellum:</strong> Impairs limb, speech, and eye coordination; severe doses cause paralysis or respiratory arrest.
+</li>
+<li><strong>Sensory cortex:</strong> Impairs balance/hearing and numbs pain.
+</li>
+<li><strong>Septal area (Reward):</strong> Increases <strong>dopamine</strong> release, driving pleasure and addiction.
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-genetics-of-alcoholism">2. Genetics of Alcoholism</h3>
 <ul>
-<li>Both systems innervate all organs, largely having opposing effects.
+<li><strong>Type I Alcoholism:</strong> Gradual onset after age $25$; weaker familial link.
 </li>
-<li>Both systems are influenced by the limbic system acting via the hypothalamus.
+<li><strong>Type II Alcoholism:</strong> Rapid onset before age $25$; predominantly male; strong familial link.
 </li>
-<li>Both systems are unconsciously controlled, playing a key role in our body’s response to emotion.
+<li><strong>Prenatal Exposure:</strong> Maternal drinking during pregnancy increases offspring alcoholism risk independently of postnatal role-modelling.
 </li>
-</ul>
-</li>
-</ul>
-<hr>
-<h2>Part 3: Genetics, Anger, and Aggression</h2>
-<h3>Essential Principles of Genetics</h3>
+<li><strong>Genetic Risk Variants:</strong>
 <ul>
-<li><strong>Chromosomes:</strong> Every cell in our bodies contains the same <strong>$23$ pairs of chromosomes</strong> ($22$ pairs of <strong>autosomes</strong> + $1$ pair of <strong>sex chromosomes</strong>). One set comes from each parent.
+<li><strong>Less sensitive $D_4$ dopamine receptors:</strong> Require greater intoxication to achieve reward.
 </li>
-<li><strong>Sex Chromosomes:</strong> Females have $2$ copies of the X chromosome ($XX$), while males have one X and one Y ($XY$).
-</li>
-<li><strong>DNA &amp; Genes:</strong> Chromosomes are made of DNA. <strong>Genes</strong> are segments of DNA that code for the synthesis of a specific <strong>protein</strong>.
-</li>
-<li><strong>Alleles:</strong> The matching genes from our two parents are called <strong>alleles</strong>. A given gene may have many different variants (alleles) in the population, but only two alleles are present in an individual person.
-</li>
-<li><strong>Phenotype &amp; Dominance:</strong> Alleles can sometimes result in different <strong>phenotypes</strong> (observable traits), with certain alleles being <strong>dominant</strong> (overriding the traits of other alleles; e.g., Dominant Brown eyes + recessive blue eyes = Brown displayed, blue hidden).
-</li>
-<li><strong>X-Linked Inheritance:</strong> Recessive genes on the X-chromosome preferentially affect males because they lack a second X allele (‘X-linked’).
+<li><strong>More active COMT enzyme:</strong> Clears synaptic dopamine faster, blunting reward and driving heavier intake.
 </li>
 </ul>
-<h3>The So-Called ‘Warrior Gene’ (<em>MAOA</em>)</h3>
+</li>
+</ul>
+<h3 id="3-alcohol-induced-memory-loss">3. Alcohol-Induced Memory Loss</h3>
 <ul>
-<li><strong>Discovery:</strong> The <strong>MAOA</strong> gene is linked to extreme emotional volatility and violence. It was the first gene linked to antisocial behaviour, identified in $1993$ in a large Dutch family notorious for violence.
+<li><strong>Acute Blackouts:</strong> Impair transfer from <strong>short-term to long-term memory</strong> while leaving immediate and pre-existing memories intact; caused by suppression of <strong>NMDA glutamate receptors</strong> in the <strong>hippocampus</strong>.
 </li>
-<li><strong>Mechanism:</strong> A specific allele, the <strong>‘low-functioning’ MAOA allele</strong>, is <strong>X-linked</strong> and increases aggression by making carriers over-reactive to frustration or threat. The allele decreases the release of <strong>dopamine</strong> and <strong>serotonin</strong> in the limbic system.
-</li>
-<li><strong>Neuroimaging Findings <em>(Denson et al., 2014, J. Cog. Neurosci., 26: 1418–1427)</em>:</strong> Brain imaging studies show structural and functional changes—specifically over-activation—in the <strong>amygdala</strong> and <strong>anterior cingulate cortex (ACC)</strong> among men with the low-functioning MAOA allele when they are verbally abused.
-</li>
-<li><strong>Criminality Research <em>(Tiihonen et al., 2015, Molecular Psychiatry, 20: 786–792)</em>:</strong>
+<li><strong>Chronic: Wernicke-Korsakoff Syndrome:</strong>
 <ul>
-<li>Found a significant relationship between the number of violent crimes committed and the likelihood of carrying the low-functioning MAOA allele:
-<ul>
-<li>$0$ violent crimes: $\text{OR} = 1.13$ ($95\% \text{ CI}: 0.82\text{–}1.57$), $p = 0.45$, $\text{MAF} = 0.4204$ ($\text{control} = 0.4319$), $N = 199$
+<li><strong>Wernicke Encephalopathy:</strong> Confusion (potentially progressing to coma/death), <strong>ataxia</strong> (loss of motor coordination), <strong>nystagmus</strong> (involuntary eye movements), and brain volume shrinkage (enlarged ventricles, <strong>mammillary nucleus</strong> damage).
 </li>
-<li>$1$ violent crime: $\text{OR} = 1.14$ ($95\% \text{ CI}: 0.73\text{–}1.78$), $p = 0.55$, $\text{MAF} = 0.4490$, $N = 88$
-</li>
-<li>$2\text{–}4$ violent crimes: $\text{OR} = 2.18$ ($95\% \text{ CI}: 1.53\text{–}3.11$), $p = 1.75 \times 10^{-5}$, $\text{MAF} = 0.5570$, $N = 211$
-</li>
-<li>$5\text{–}9$ violent crimes: $\text{OR} = 1.38$ ($95\% \text{ CI}: 0.92\text{–}2.09$), $p = 0.12$, $\text{MAF} = 0.4701$, $N = 127$
-</li>
-<li>$\ge 10$ violent crimes: $\text{OR} = 2.66$ ($95\% \text{ CI}: 1.60\text{–}4.42$), $p = 1.6 \times 10^{-5}$, $\text{MAF} = 0.6220$, $N = 79$
-</li>
-</ul>
-</li>
-<li><em>Quote from Tiihonen et al. (2015):</em> “These results indicate both low monoamine metabolism and neuronal membrane dysfunction as plausible factors in the etiology of extreme criminal violent behavior, and imply that at least about $5\text{–}10\%$ of all severe violent crime in Finland is attributable to the aforementioned MAOA and CDH13 genotypes.”
-</li>
-</ul>
-</li>
-<li><strong>2-Repeat Allele Research <em>(Beaver, Barnes, &amp; Boutwell, 2014, Psychiatric Quarterly, 85(3), 257–265)</em>:</strong>
-<ul>
-<li><em>Quote:</em> “African-American males who carry the 2-repeat allele are significantly more likely than all other genotypes to engage in shooting and stabbing behaviors and to report having multiple shooting and stabbing victims.”
+<li><strong>Korsakoff’s Psychosis:</strong> <strong>Anterograde amnesia</strong> (inability to form new memories), <strong>retrograde amnesia</strong> (loss of recent memories), <strong>confabulation</strong> (inventing memories), and <strong>hallucinations</strong>.
 </li>
 </ul>
 </li>
 </ul>
-<h3>Genetic Determinism: Misconception vs. Fact</h3>
-<ul>
-<li><strong>Misconception:</strong> Violent criminals are not responsible for their crimes because their genes cause them to behave in this way <em>(e.g., Nature News, 30 Oct 2009: "Lighter sentence for murderer with 'bad genes' — Italian court reduces jail term after tests identify genes linked to violent behaviour")</em>.
-</li>
-<li><strong>Fact:</strong> Some genes can change the responsiveness of neurons, thereby increasing the likelihood of particular behavioural outcomes. However, <strong>environmental and developmental factors, and executive function (‘free will’)</strong> also influence the behavioural phenotype.
-</li>
-</ul>
-<hr>
-<h2>Part 4: A Developing Problem with Alcohol</h2>
-<h3>Case Study: Mike M.</h3>
-<ul>
-<li>Like his father before him, Mike M. began drinking in his mid-teens.
-</li>
-<li>He discovered that he could ‘hold his drink’ better than many of his friends.
-</li>
-<li>He liked the way alcohol made him feel more relaxed and talkative, and he enjoyed being the centre of attention when he did crazy things for a dare.
-</li>
-<li>Thirty years later, Mike has a <strong>dependence on alcohol</strong> and <strong>severe short-term memory loss</strong>.
-</li>
-</ul>
-<h3>1. How Does Alcohol Affect Brain Function?</h3>
-<ul>
-<li><strong>Entry into the Brain:</strong> Ethanol is a small lipid-soluble molecule that readily gets into the brain from the blood supply.
-</li>
-<li><strong>Neurotransmitter Effects:</strong> Ethanol binds to many major neurotransmitter receptor types, making its effect on brain function complex. Its primary effects are on signal pathways that use <strong>GABA</strong>.
-</li>
-<li><strong>Mechanism at $\text{GABA}_A$ Receptors:</strong>
-<ul>
-<li><strong>GABA</strong> is an inhibitory neurotransmitter that reduces the activation of neurons.
-</li>
-<li>Ethanol binds to <strong>$\text{GABA}_A$ receptors</strong> on the post-synaptic membrane, increasing the sensitivity of the receptor.
-</li>
-<li>This makes cells more likely to become <strong>hyperpolarised</strong> (membrane potential dropping below resting potential of $-70\text{ mV}$, further away from the $-55\text{ mV}$ threshold required to trigger an action potential) and less likely to respond to excitatory stimulation.
-</li>
-<li><strong>$70\%$ of all neurones</strong> have $\text{GABA}_A$ receptors, so the inhibitory effect of ethanol is widespread (demonstrated by PET scans showing widespread depression of glucose metabolism in an intoxicated brain compared to a sober brain, measured in $\mu\text{mol}/100\text{g}/\text{min}$ from $0$ to $80$).
-</li>
-</ul>
-</li>
-<li><strong>Region-Specific Behavioural Effects:</strong>
-<ul>
-<li><strong>Limbic circuits:</strong> Mild depression of neural activity has an <strong>anxiolytic</strong> (anxiety-reducing) effect, making the person feel more relaxed.
-</li>
-<li><strong>Motor cortex &amp; cerebellum:</strong> Higher doses depress activity here, leading to impaired coordination of limbs, speech, and eye movements. Severe intoxication can lead to flaccid paralysis and even cessation of breathing.
-</li>
-<li><strong>Sensory cortex:</strong> Reduced neuronal activity impairs balance and hearing and numbs awareness of pain.
-</li>
-<li><strong>Septal area (Reward):</strong> Despite its depressive effects, ethanol also acts on dopaminergic cells in the septal area, causing an increased release of <strong>dopamine</strong>. This underpins the sensation of pleasure and the addictive quality of alcohol.
-</li>
-</ul>
-</li>
-<li><strong>Animal Study <em>(Lee et al., 2008, PLoS ONE 3(1): e1391)</em>:</strong> Fruit flies (<em>Drosophila melanogaster</em>) increase their courtship behaviour (both toward males and toward wing-clipped females) when chronically intoxicated by ethanol compared to naïve flies.
-</li>
-</ul>
-<h3>2. What Are the Genetics of Alcoholism?</h3>
-<ul>
-<li><strong>Type I Alcoholics:</strong> Develop problems gradually, after age $25$, and are less likely to have relatives with alcoholism.
-</li>
-<li><strong>Type II Alcoholics:</strong> Rapid onset before age $25$. Most are men and they frequently have close relatives with alcoholism.
-</li>
-<li><strong>Prenatal Exposure:</strong> Mothers who drink during pregnancy increase the likelihood of that child becoming an alcoholic, independently of maternal alcohol consumption during the child’s life (i.e., role-modelling is not the cause).
-</li>
-<li><strong>Specific Genetic Links:</strong>
-<ul>
-<li><strong>Dopamine type 4 receptor ($D_4$):</strong> Alcoholics frequently have a <strong>less sensitive form</strong> of this receptor (not easily activated by dopamine), causing them to seek greater levels of intoxication in order to achieve a sufficient level of pleasure reward.
-</li>
-<li><strong>COMT enzyme:</strong> This enzyme degrades dopamine in the synaptic cleft. Alcoholics frequently have a <strong>more active form</strong> of this enzyme, which clears dopamine more rapidly and blunts the pleasurable effect of dopamine release.
-</li>
-</ul>
-</li>
-</ul>
-<h3>3. How Does Alcohol Cause Memory Loss?</h3>
-<ul>
-<li><strong>Acute Blackouts:</strong>
-<ul>
-<li>Memory loss is more pronounced for the transfer from <strong>short-term to long-term memory</strong> (blackouts).
-</li>
-<li>Typically, immediate (very brief short-term) memories and long-term memories formed prior to intoxication remain intact.
-</li>
-<li><strong>Mechanism:</strong> Alcohol acts to suppress <strong>NMDA receptors</strong> (a glutamate receptor) in the <strong>hippocampus</strong>.
-</li>
-</ul>
-</li>
-<li><strong>Chronic Alcoholism: Wernicke-Korsakoff Syndrome</strong>
-<ul>
-<li><strong>Wernicke Encephalopathy:</strong>
-<ul>
-<li>Confusion and loss of mental activity that can progress to coma and death
-</li>
-<li>Loss of motor coordination (<strong>ataxia</strong>) that can cause leg tremor
-</li>
-<li>Back and forth movements of the eyes (<strong>nystagmus</strong>)
-</li>
-<li>Brain volume shrinkage (visible on MRI scans as enlarged ventricles/black areas compared to normal controls, particularly affecting structures like the <strong>mammillary nucleus</strong>)
-</li>
-</ul>
-</li>
-<li><strong>Korsakoff’s Psychosis:</strong>
-<ul>
-<li>Inability to form new memories (anterograde amnesia)
-</li>
-<li>Loss of recent memories (retrograde amnesia)
-</li>
-<li>Making up stories (<strong>confabulation</strong>)
-</li>
-<li>Seeing or hearing things that are not really there (<strong>hallucinations</strong>)
-</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<hr>
-<h2>Ethics Reflection &amp; Post-Class Preparation</h2>
-<h3>Ethical Reflection Question</h3>
-<ul>
-<li>Over the past two decades, there has been a growing appreciation among psychologists of the interplay between the brain, our organs, our genome, and our environment.
-</li>
-<li>Our growing awareness of the biological basis of behaviour raises many thorny ethical issues... <strong>what are some issues raised by the content of these two lectures?</strong>
-</li>
-</ul>
-<h3>Post-Class Activities &amp; Pre-Class Preparation</h3>
-<ul>
-<li><strong>Required Reading:</strong> Lilienfeld et al. (2018), Chapter 4 (pp. 119–131; 143–155).
-</li>
-<li><strong>Assignment Reminder:</strong> Start writing your summaries for your literature search! Your literature search is due next Sunday April 3rd at 11:59 pm!
-</li>
-<li><strong>Quote of the Week:</strong> <em>”Strive for progress, not perfection"</em> – Unknown
-</li>
-</ul>
+<nav class="page-pager"><a href="week_3.html">&larr; BESC1538: Foundations of Psychology – Week 3 Revision</a><a href="week_5.html">BESC1538: Foundations of Psychology – Week 5 Revision &rarr;</a></nav>
     </main>
 
     <footer>

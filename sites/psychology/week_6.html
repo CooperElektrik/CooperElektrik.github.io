@@ -9,15 +9,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style.css">
     <style>
+body {
+    text-align: left;
+}
+
 h1 {
     font-weight: 500;
     line-height: 1.3;
     margin-top: 0.4em;
-    margin-bottom: 0.4em;
+    margin-bottom: 0.3em;
+}
+
+h2 {
+    margin-top: 1.8em;
 }
 
 h3, h4 {
     font-weight: 500;
+    margin-top: 1.3em;
+    margin-bottom: 0.4em;
 }
 
 .site-nav {
@@ -27,6 +37,34 @@ h3, h4 {
     display: flex;
     gap: 1em;
     flex-wrap: wrap;
+}
+
+.toc {
+    margin: 1.2em 0 1.6em;
+    padding: 0.6em 1em;
+    border-left: 4px solid var(--admon-rule);
+    font-size: 0.92em;
+}
+
+.toc-title {
+    font-weight: 600;
+    color: var(--admon-text);
+    margin-bottom: 0.3em;
+}
+
+.toc ul {
+    margin: 0.2em 0 0;
+    padding-left: 1.2em;
+}
+
+.page-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    margin: 2.5em 0 1.2em;
+    padding-top: 1em;
+    border-top: 1px solid var(--rule);
+    font-size: 0.92em;
 }
 
 blockquote {
@@ -42,16 +80,20 @@ hr {
     margin: 1.8em 0;
 }
 
+.table-wrap {
+    overflow-x: auto;
+    margin: 1.2em 0;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 1.2em 0;
     font-size: 0.95em;
     text-align: left;
 }
 
 th, td {
-    padding: 0.5em 0.75em;
+    padding: 0.55em 0.75em;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
 }
@@ -125,8 +167,8 @@ li {
     <main>
 <h1>BESC1538: Foundations of Psychology – Week 6 Revision</h1>
 <p><strong>Topic:</strong> Cognitive Psychology II – Memory</p>
-<h2>Learning Objectives &amp; Session Outline</h2>
-<h3>Learning Objectives</h3>
+<h2 id="learning-objectives-session-outline">Learning Objectives &amp; Session Outline</h2>
+<h3 id="learning-objectives">Learning Objectives</h3>
 <ol>
 <li>Describe the function, span, and duration of different memory systems, and how information is transferred between systems.
 </li>
@@ -139,7 +181,7 @@ li {
 <li>Identify reasons why people forget, and distinguish different types of amnesia.
 </li>
 </ol>
-<h3>Session Outline</h3>
+<h3 id="session-outline">Session Outline</h3>
 <ul>
 <li>Information processing model
 </li>
@@ -150,8 +192,17 @@ li {
 <li>Forgetting and memory errors
 </li>
 </ul>
-<h2>1. Information Processing Model</h2>
-<h3>Structures of Memory (Multi-Store Model)</h3>
+<nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ul>
+        <li><a href="#1-information-processing-model">1. Information Processing Model</a></li>
+        <li><a href="#2-processes-of-memory">2. Processes of Memory</a></li>
+        <li><a href="#3-working-memory">3. Working Memory</a></li>
+        <li><a href="#4-forgetting-memory-errors">4. Forgetting &amp; Memory Errors</a></li>
+    </ul>
+</nav>
+<h2 id="1-information-processing-model">1. Information Processing Model</h2>
+<h3 id="structures-of-memory-multi-store-model">Structures of Memory (Multi-Store Model)</h3>
 <p>In <strong>1968</strong>, <strong>Atkinson and Shiffrin</strong> proposed a model of memory including different stages stored in a linear sequence (<strong>Multi-store model</strong>):</p>
 <ol>
 <li><strong>Sensory memory:</strong> A few seconds or milliseconds.
@@ -161,7 +212,7 @@ li {
 <li><strong>Long-term memory (LTM):</strong> $&gt; 30\text{ s}$.
 </li>
 </ol>
-<h3>Flow of Information &amp; Loss Mechanisms</h3>
+<h3 id="flow-of-information-loss-mechanisms">Flow of Information &amp; Loss Mechanisms</h3>
 <p><em>(Diagram: Information Processing Model)</em></p>
 <ul>
 <li>$\text{Sensory input} \rightarrow \textbf{Sensory Memory}$
@@ -187,7 +238,7 @@ li {
 </ul>
 </li>
 </ul>
-<h3>Sensory Memory</h3>
+<h3 id="sensory-memory">Sensory Memory</h3>
 <ul>
 <li><strong>Definition:</strong> A sensory-based temporary representation of input through sensory channels.
 </li>
@@ -208,7 +259,7 @@ li {
 </ul>
 </li>
 </ul>
-<h3>Short-Term Memory (STM)</h3>
+<h3 id="short-term-memory-stm">Short-Term Memory (STM)</h3>
 <ul>
 <li><strong>Storage time:</strong> $20 \text{ – } 30\text{ seconds}$ without rehearsal.
 </li>
@@ -251,7 +302,7 @@ li {
 </ul>
 </li>
 </ul>
-<h3>Long-Term Memory (LTM)</h3>
+<h3 id="long-term-memory-ltm">Long-Term Memory (LTM)</h3>
 <ul>
 <li><strong>Capacity &amp; Duration:</strong> <strong>Unlimited capacity</strong>; representations of facts, images, thoughts, feelings, skills, and experiences may reside for as long as a lifetime.
 </li>
@@ -264,7 +315,7 @@ li {
 </ul>
 </li>
 </ul>
-<h3>Primacy and Recency Effects (Serial Position Effect)</h3>
+<h3 id="primacy-and-recency-effects-serial-position-effect">Primacy and Recency Effects (Serial Position Effect)</h3>
 <ul>
 <li><strong>Evidence for a difference between STM and LTM:</strong> Serial position effect.
 </li>
@@ -313,7 +364,7 @@ li {
 </ol>
 </li>
 </ul>
-<h3>Types of Long-Term Memory</h3>
+<h3 id="types-of-long-term-memory">Types of Long-Term Memory</h3>
 <p><em>(Diagram: Taxonomy of LTM)</em></p>
 <ul>
 <li><strong>Explicit (Declarative):</strong>
@@ -337,8 +388,8 @@ li {
 </ul>
 </li>
 </ul>
-<h2>2. Processes of Memory</h2>
-<h3>1. Encode</h3>
+<h2 id="2-processes-of-memory">2. Processes of Memory</h2>
+<h3 id="1-encode">1. Encode</h3>
 <ul>
 <li><strong>Purpose:</strong> To move information from STM to LTM.
 </li>
@@ -363,7 +414,7 @@ li {
 <li><strong>Enhancers:</strong> Role of <strong>attention</strong> and <strong>mnemonics</strong>.
 </li>
 </ul>
-<h3>2. Storage</h3>
+<h3 id="2-storage">2. Storage</h3>
 <ul>
 <li><strong>Purpose:</strong> To store information in LTM.
 </li>
@@ -380,7 +431,7 @@ li {
 </ul>
 </li>
 </ul>
-<h3>3. Retrieval</h3>
+<h3 id="3-retrieval">3. Retrieval</h3>
 <ul>
 <li><strong>Definition:</strong> The process of getting (“retrieving”) information out of memory storage.
 </li>
@@ -403,8 +454,8 @@ li {
 </ul>
 </li>
 </ul>
-<h2>3. Working Memory</h2>
-<h3>Overview</h3>
+<h2 id="3-working-memory">3. Working Memory</h2>
+<h3 id="overview">Overview</h3>
 <ul>
 <li><strong>Baddeley and Hitch (1974):</strong> A limited-capacity system for temporary storage and manipulation of information for complex tasks.
 </li>
@@ -413,7 +464,7 @@ li {
 <li>Does not just briefly store information, but manipulates it to help us carry out complex tasks.
 </li>
 </ul>
-<h3>Baddeley’s Working Memory Model &amp; Components</h3>
+<h3 id="baddeley-s-working-memory-model-components">Baddeley’s Working Memory Model &amp; Components</h3>
 <p><em>(Diagram: Baddeley’s Working Memory Model, Current Biology)</em></p>
 <ul>
 <li><strong>Central executive:</strong> Pulls information from LTM and coordinates the activity of other components by focusing on a single task.
@@ -425,7 +476,7 @@ li {
 <li><strong>Episodic buffer:</strong> Connects the visuospatial sketch-pad, phonological loop, and central executive with <strong>Episodic long-term memory</strong>.
 </li>
 </ul>
-<h3>Brain Regions Associated with Memory Systems</h3>
+<h3 id="brain-regions-associated-with-memory-systems">Brain Regions Associated with Memory Systems</h3>
 <p><em>(Anatomical Brain Diagram)</em></p>
 <ul>
 <li><strong>Working memory</strong> <em>(orange)</em>: <strong>Prefrontal cortex</strong>
@@ -435,8 +486,8 @@ li {
 <li><strong>Procedural memory</strong> <em>(green)</em>: <strong>Supplementary motor area</strong>, <strong>Basal ganglia (putamen)</strong>, and <strong>Cerebellum</strong>
 </li>
 </ul>
-<h2>4. Forgetting &amp; Memory Errors</h2>
-<h3>Three Main Causes of Forgetting</h3>
+<h2 id="4-forgetting-memory-errors">4. Forgetting &amp; Memory Errors</h2>
+<h3 id="three-main-causes-of-forgetting">Three Main Causes of Forgetting</h3>
 <ol>
 <li><strong>Encoding errors</strong> <em>(information never enters LTM due to lack of attention or shallow processing)</em>
 </li>
@@ -445,7 +496,7 @@ li {
 <li><strong>Retrieval failure</strong> <em>(information is stored in LTM but cannot be accessed)</em>
 </li>
 </ol>
-<h3>Storage Decay: Ebbinghaus Forgetting Curve</h3>
+<h3 id="storage-decay-ebbinghaus-forgetting-curve">Storage Decay: Ebbinghaus Forgetting Curve</h3>
 <p><em>(Graph: Retention (%) vs. Elapsed Time Since Learning)</em></p>
 <ul>
 <li><strong>Immediately:</strong> $100\%$ retention
@@ -465,7 +516,7 @@ li {
 <li><strong>31 days:</strong> $21\%$ retention
 </li>
 </ul>
-<h3>Retrieval Failures: Amnesia</h3>
+<h3 id="retrieval-failures-amnesia">Retrieval Failures: Amnesia</h3>
 <ul>
 <li><strong>Amnesia:</strong> Deficits in memory that are caused by brain damage as a result of disease, illness, drug abuse, or psychological trauma.
 </li>
@@ -480,13 +531,14 @@ li {
 </ul>
 </li>
 </ul>
-<h3>Role of Interference</h3>
+<h3 id="role-of-interference">Role of Interference</h3>
 <ul>
 <li><strong>Proactive interference:</strong> Prior knowledge interferes with new learning.
 </li>
 <li><strong>Retroactive interference:</strong> New knowledge interferes with the recall of old information.
 </li>
 </ul>
+<nav class="page-pager"><a href="week_5.html">&larr; BESC1538: Foundations of Psychology – Week 5 Revision</a><span></span></nav>
     </main>
 
     <footer>
